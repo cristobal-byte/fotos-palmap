@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.log
+fotos/*
+!fotos/.gitkeep
+ngrok.log
+server.log

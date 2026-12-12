@@ -1,0 +1,11 @@
+{
+  "admin_password": "palmap2026",
+  "puerto": 8080,
+  "donacion": {
+    "mensaje": "¿Te gustaron las fotos? Apoya la causa y ayúdanos a crecer.<br>Cualquier aporte entre <b>$500</b> y <b>$5.000</b> pesos chilenos hace la diferencia.",
+    "mercado_pago": "",
+    "cuenta_rut": "",
+    "banco": "BancoEstado",
+    "email": ""
+  }
+}

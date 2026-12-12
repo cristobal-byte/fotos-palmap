@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — fotos.palmap</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --negro:#0a0a0a;
+  --gris1:#111;
+  --gris2:#1a1a1a;
+  --gris3:#242424;
+  --blanco:#f0f0f0;
+  --acento:#e8c97a;
+  --acento2:#c9a84c;
+  --rojo:#c0392b;
+  --verde:#27ae60;
+  --radio:4px;
+  --sombra:0 8px 32px rgba(0,0,0,.7);
+}
+body{
+  background:var(--negro);color:#ccc;
+  font-family:'Segoe UI',system-ui,sans-serif;
+  min-height:100vh;
+}
+
+/* ─── PANTALLA LOGIN ─── */
+.login-wrap{
+  min-height:100vh;display:flex;
+  align-items:center;justify-content:center;padding:20px;
+}
+.login-box{
+  background:var(--gris1);border-radius:12px;
+  width:100%;max-width:360px;padding:40px 32px;
+  text-align:center;box-shadow:var(--sombra);
+  border:1px solid rgba(232,201,122,.18);
+  animation:aparecer .4s ease;
+}
+@keyframes aparecer{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.login-logo{font-size:1.3rem;letter-spacing:4px;color:var(--blanco);margin-bottom:28px}
+.login-logo b{color:var(--acento)}
+.login-box h2{font-size:1rem;font-weight:400;letter-spacing:1px;color:#888;margin-bottom:24px}
+.login-box input{
+  width:100%;background:var(--negro);border:1px solid var(--gris3);
+  border-radius:var(--radio);padding:13px 16px;
+  color:var(--blanco);font-size:1rem;margin-bottom:14px;outline:none;
+  transition:border-color .2s;
+}
+.login-box input:focus{border-color:var(--acento)}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  border:none;cursor:pointer;padding:11px 22px;border-radius:var(--radio);
+  font-size:.82rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+  transition:.2s;color:var(--negro);background:var(--acento);
+}
+.btn:hover{background:var(--acento2);transform:translateY(-1px)}
+.btn.full{width:100%;justify-content:center}
+.btn.ghost{background:transparent;color:#888;border:1px solid var(--gris3)}
+.btn.ghost:hover{border-color:var(--acento);color:var(--acento);background:transparent}
+.btn.rojo{background:var(--rojo);color:#fff}
+.btn.rojo:hover{background:#a93226}
+.btn.verde{background:var(--verde);color:#fff}
+.btn.verde:hover{background:#219a52}
+.error-msg{color:#e74c3c;font-size:.82rem;margin-top:8px;min-height:1.2em}
+
+/* ─── PANEL ─── */
+.panel{display:none;flex-direction:column;min-height:100vh}
+.panel.activo{display:flex}
+
+.panel-header{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;height:60px;
+  background:rgba(10,10,10,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(232,201,122,.12);
+}
+.panel-logo{font-size:1.1rem;letter-spacing:3px;color:var(--blanco)}
+.panel-logo b{color:var(--acento)}
+.admin-badge{
+  background:var(--acento);color:var(--negro);
+  font-size:.65rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  padding:3px 8px;border-radius:3px;margin-left:10px;
+}
+.panel-nav{display:flex;gap:10px;align-items:center}
+.panel-nav a{font-size:.78rem;opacity:.5;letter-spacing:1px;transition:opacity .2s}
+.panel-nav a:hover{opacity:1;color:var(--acento)}
+
+.panel-body{flex:1;padding:32px 28px 60px;max-width:1200px;margin:0 auto;width:100%}
+
+/* ─── ZONA SUBIDA ─── */
+.upload-zona{
+  border:2px dashed rgba(232,201,122,.25);border-radius:10px;
+  padding:28px;margin-bottom:36px;
+  transition:border-color .2s,background .2s;
+}
+.upload-zona.drag{
+  border-color:var(--acento);background:rgba(232,201,122,.04);
+}
+.upload-zona h2{
+  font-size:.72rem;letter-spacing:4px;text-transform:uppercase;
+  color:var(--acento);margin-bottom:18px;
+}
+.upload-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.file-label{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--gris2);border:1px solid var(--gris3);
+  border-radius:var(--radio);padding:10px 18px;cursor:pointer;
+  font-size:.82rem;color:#aaa;transition:.2s;
+}
+.file-label:hover{border-color:var(--acento);color:var(--acento)}
+#input-fotos{display:none}
+.upload-estado{
+  margin-top:14px;font-size:.85rem;color:#78b87a;min-height:1.4em;
+}
+.upload-progreso{
+  height:3px;background:var(--gris3);border-radius:2px;
+  margin-top:10px;overflow:hidden;display:none;
+}
+.upload-progreso-bar{
+  height:100%;background:var(--acento);width:0%;
+  transition:width .3s;
+}
+
+/* ─── GALERIA ADMIN ─── */
+.admin-galeria-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;
+}
+.admin-galeria-header h2{
+  font-size:.72rem;letter-spacing:4px;text-transform:uppercase;color:var(--acento);
+}
+.galeria-admin{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:14px;
+}
+.foto-admin{
+  background:var(--gris2);border-radius:var(--radio);overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:0 4px 12px rgba(0,0,0,.4);
+  transition:transform .2s;
+}
+.foto-admin:hover{transform:translateY(-2px)}
+.foto-admin img{
+  width:100%;aspect-ratio:4/3;object-fit:cover;
+  display:block;cursor:zoom-in;
+}
+.foto-admin .info{
+  padding:8px 10px 4px;
+  font-size:.7rem;color:#666;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.foto-admin .acciones{
+  display:flex;gap:6px;padding:6px 10px 10px;
+}
+.foto-admin .acciones .btn{
+  flex:1;padding:7px 6px;font-size:.72rem;
+}
+.vacio-admin{
+  text-align:center;padding:60px;font-size:.85rem;opacity:.35;
+  letter-spacing:1px;display:none;
+}
+
+/* visor */
+.visor{
+  display:none;position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,.95);align-items:center;justify-content:center;
+}
+.visor.activo{display:flex}
+.visor img{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:var(--radio)}
+.visor-cerrar{
+  position:absolute;top:20px;right:24px;background:transparent;
+  border:none;color:rgba(255,255,255,.4);font-size:2rem;cursor:pointer;transition:.2s;
+}
+.visor-cerrar:hover{color:#fff}
+
+/* responsive */
+@media(max-width:600px){
+  .panel-header{padding:0 14px}
+  .panel-body{padding:20px 14px 40px}
+  .galeria-admin{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrap" id="login-wrap">
+  <form class="login-box" id="form-login" autocomplete="off">
+    <div class="login-logo">fotos<b>.</b>palmap</div>
+    <h2>Panel de administrador</h2>
+    <input type="password" id="clave" placeholder="Contraseña" required autofocus>
+    <button class="btn full" type="submit">Entrar al panel</button>
+    <div class="error-msg" id="login-error"></div>
+  </form>
+</div>
+
+<!-- PANEL -->
+<div class="panel" id="panel">
+
+  <div class="panel-header">
+    <div>
+      <span class="panel-logo">fotos<b>.</b>palmap</span>
+      <span class="admin-badge">admin</span>
+    </div>
+    <div class="panel-nav">
+      <a href="/" target="_blank">Ver galería pública ↗</a>
+      <button class="btn ghost" id="btn-salir">Salir</button>
+    </div>
+  </div>
+
+  <div class="panel-body">
+
+    <!-- Subida -->
+    <div class="upload-zona" id="dropzone">
+      <h2>— Subir fotos</h2>
+      <div class="upload-row">
+        <label class="file-label" for="input-fotos">
+          📁 Elegir archivos
+        </label>
+        <input type="file" id="input-fotos" accept="image/*" multiple>
+        <button class="btn verde" id="btn-subir">⬆ Subir seleccionadas</button>
+        <span id="file-count" style="font-size:.8rem;opacity:.4"></span>
+      </div>
+      <div class="upload-progreso" id="progreso">
+        <div class="upload-progreso-bar" id="progreso-bar"></div>
+      </div>
+      <div class="upload-estado" id="upload-estado"></div>
+    </div>
+
+    <!-- Galeria admin -->
+    <div class="admin-galeria-header">
+      <h2>— Fotos publicadas</h2>
+      <span id="count-admin" style="font-size:.78rem;opacity:.4"></span>
+    </div>
+    <div class="galeria-admin" id="galeria-admin"></div>
+    <p class="vacio-admin" id="vacio-admin">Aún no hay fotos. Sube la primera arriba.</p>
+
+  </div>
+</div>
+
+<!-- Visor -->
+<div class="visor" id="visor">
+  <button class="visor-cerrar" onclick="cerrarVisor()">×</button>
+  <img id="visor-img" alt="">
+</div>
+
+<script>
+"use strict";
+
+// ─── login ───
+document.getElementById("form-login").onsubmit = async e => {
+  e.preventDefault();
+  const r = await fetch("/api/login", {
+    method:"POST",
+    headers:{"Content-Type":"application/x-www-form-urlencoded"},
+    body:"password="+encodeURIComponent(document.getElementById("clave").value)
+  });
+  if(r.ok){
+    mostrarPanel();
+  } else {
+    document.getElementById("login-error").textContent="Contraseña incorrecta.";
+    document.getElementById("clave").value="";
+    document.getElementById("clave").focus();
+  }
+};
+
+function mostrarPanel(){
+  document.getElementById("login-wrap").style.display="none";
+  document.getElementById("panel").classList.add("activo");
+  cargarFotos();
+}
+
+document.getElementById("btn-salir").onclick = async () => {
+  await fetch("/api/logout",{method:"POST"});
+  document.getElementById("panel").classList.remove("activo");
+  document.getElementById("login-wrap").style.display="flex";
+  document.getElementById("clave").value="";
+  document.getElementById("clave").focus();
+};
+
+// comprobar sesion activa al cargar
+fetch("/api/es-admin").then(r=>r.json()).then(d=>{
+  if(d.admin) mostrarPanel();
+});
+
+// ─── drag & drop ───
+const dz = document.getElementById("dropzone");
+dz.addEventListener("dragover", e=>{e.preventDefault();dz.classList.add("drag")});
+dz.addEventListener("dragleave",   ()=>dz.classList.remove("drag"));
+dz.addEventListener("drop", e=>{
+  e.preventDefault();dz.classList.remove("drag");
+  document.getElementById("input-fotos").files = e.dataTransfer.files;
+  actualizarConteo();
+});
+document.getElementById("input-fotos").oninput = actualizarConteo;
+function actualizarConteo(){
+  const n = document.getElementById("input-fotos").files.length;
+  document.getElementById("file-count").textContent = n ? n+" archivo(s) seleccionado(s)" : "";
+}
+
+// ─── subida ───
+document.getElementById("btn-subir").onclick = async () => {
+  const files = document.getElementById("input-fotos").files;
+  if(!files.length){ alert("Selecciona al menos una foto."); return; }
+
+  const est   = document.getElementById("upload-estado");
+  const prog  = document.getElementById("progreso");
+  const bar   = document.getElementById("progreso-bar");
+  est.textContent="Subiendo "+files.length+" foto(s)...";
+  prog.style.display="block"; bar.style.width="20%";
+
+  const fd = new FormData();
+  for(let i=0;i<files.length;i++) fd.append("foto"+i, files[i]);
+
+  try{
+    bar.style.width="60%";
+    const r = await fetch("/api/subir",{method:"POST",body:fd});
+    bar.style.width="100%";
+    const d = await r.json();
+    if(d.ok){
+      est.textContent="✅ "+d.subidas.length+" foto(s) publicada(s).";
+      document.getElementById("input-fotos").value="";
+      document.getElementById("file-count").textContent="";
+      cargarFotos();
+    } else {
+      est.textContent="❌ "+(d.error||"Error al subir.");
+    }
+  }catch(err){
+    est.textContent="❌ Error de conexión.";
+  }
+  setTimeout(()=>{ prog.style.display="none"; bar.style.width="0%"; }, 1500);
+};
+
+// ─── galeria ───
+async function cargarFotos(){
+  const r = await fetch("/api/fotos");
+  const d = await r.json();
+  const gal = document.getElementById("galeria-admin");
+  gal.innerHTML="";
+  document.getElementById("count-admin").textContent = d.fotos.length+" fotos";
+  document.getElementById("vacio-admin").style.display = d.fotos.length?"none":"block";
+
+  for(const f of d.fotos){
+    const enc  = encodeURIComponent(f);
+    const card = document.createElement("div");
+    card.className="foto-admin";
+    card.id="card-"+enc;
+    card.innerHTML=`
+      <img src="/foto/${enc}" loading="lazy" onclick="abrirVisor('${enc}')">
+      <div class="info" title="${f}">${f}</div>
+      <div class="acciones">
+        <button class="btn ghost" onclick="abrirVisor('${enc}')">🔍</button>
+        <button class="btn ghost" onclick="descargar('${enc}')">⬇</button>
+        <button class="btn rojo"  onclick="borrar('${enc}',this)">🗑</button>
+      </div>`;
+    gal.appendChild(card);
+  }
+}
+
+function abrirVisor(enc){
+  document.getElementById("visor-img").src="/foto/"+enc;
+  document.getElementById("visor").classList.add("activo");
+}
+function cerrarVisor(){
+  document.getElementById("visor").classList.remove("activo");
+  document.getElementById("visor-img").src="";
+}
+document.getElementById("visor").addEventListener("click",e=>{
+  if(e.target===e.currentTarget)cerrarVisor();
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape")cerrarVisor(); });
+
+function descargar(enc){
+  const a=document.createElement("a");
+  a.href="/foto/"+enc+"?dl=1"; a.download="";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+async function borrar(enc, btn){
+  if(!confirm("¿Eliminar esta foto? No se puede deshacer.")) return;
+  const card = document.getElementById("card-"+enc);
+  if(card) card.style.opacity=".3";
+  const r = await fetch("/api/eliminar",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({foto:decodeURIComponent(enc)})
+  });
+  const d = await r.json();
+  if(d.ok){ cargarFotos(); }
+  else { alert("No se pudo eliminar."); if(card)card.style.opacity="1"; }
+}
+</script>
+</body>
+</html>
