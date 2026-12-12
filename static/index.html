@@ -197,6 +197,7 @@ header{
   display:none;position:fixed;inset:0;z-index:400;
   background:rgba(0,0,0,.82);
   align-items:center;justify-content:center;padding:16px;
+  overflow-y:auto;
 }
 .donacion-bg.activo{display:flex}
 .donacion-caja{
@@ -206,6 +207,7 @@ header{
   box-shadow:var(--sombra);
   border:1px solid rgba(232,201,122,.2);
   animation:aparecer .3s ease;
+  margin:auto;
 }
 @keyframes aparecer{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .donacion-caja .emoji{font-size:2.6rem;margin-bottom:12px}
@@ -217,7 +219,7 @@ header{
   font-size:.85rem;opacity:.6;line-height:1.6;margin-bottom:24px;
 }
 .montos{
-  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;
 }
 .monto-btn{
   border:none;cursor:pointer;border-radius:8px;padding:18px 10px;
@@ -231,7 +233,7 @@ header{
 .monto-btn.m1000{background:linear-gradient(135deg,#1565c0,#1e88e5)}
 .monto-btn.m2000{background:linear-gradient(135deg,#6a1b9a,#8e24aa)}
 .monto-btn.m5000{background:linear-gradient(135deg,#bf360c,#f4511e)}
-.monto-btn.elegido{outline:3px solid var(--acento)}
+.monto-btn.elegido{outline:3px solid var(--acento);transform:scale(1.05)}
 .monto-libre{
   grid-column:1/-1;display:flex;gap:8px;
   background:var(--gris3);border-radius:8px;padding:10px;
@@ -243,16 +245,50 @@ header{
 }
 .monto-libre input:focus{outline-color:var(--acento)}
 .monto-libre .btn{padding:10px 16px;font-size:.8rem;white-space:nowrap}
-.donacion-gracias{
-  display:none;color:var(--acento);font-size:.95rem;
-  margin-bottom:14px;
+
+/* panel de transferencia */
+.transferencia{
+  display:none;
+  background:var(--gris2);border-radius:10px;
+  padding:20px;margin-bottom:18px;
+  border:1px solid rgba(232,201,122,.25);
+  text-align:left;
+  animation:aparecer .25s ease;
 }
-.donacion-nota{font-size:.72rem;opacity:.4;margin-bottom:16px}
+.transferencia.visible{display:block}
+.transferencia h3{
+  font-size:.7rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--acento);margin-bottom:14px;text-align:center;
+}
+.trans-fila{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);
+  font-size:.88rem;
+}
+.trans-fila:last-child{border-bottom:none}
+.trans-label{opacity:.45;font-size:.78rem;letter-spacing:.5px}
+.trans-valor{
+  font-weight:600;color:var(--blanco);
+  display:flex;align-items:center;gap:8px;
+}
+.trans-monto{
+  font-size:1.3rem;font-weight:800;color:var(--acento);
+  text-align:center;padding:10px 0 6px;
+}
+.copiar-btn{
+  background:var(--gris3);border:none;cursor:pointer;
+  color:#888;border-radius:4px;padding:3px 8px;font-size:.7rem;
+  transition:.2s;
+}
+.copiar-btn:hover{background:var(--acento);color:var(--negro)}
+.trans-aviso{
+  margin-top:12px;font-size:.75rem;opacity:.4;text-align:center;line-height:1.5;
+}
 .donacion-cerrar{
   background:transparent;border:none;cursor:pointer;
   color:rgba(255,255,255,.35);font-size:.8rem;
   text-decoration:underline;letter-spacing:.5px;
-  transition:color .2s;
+  transition:color .2s;display:block;margin:0 auto;
 }
 .donacion-cerrar:hover{color:var(--texto)}
 
@@ -355,23 +391,16 @@ footer{
     <h2>¿Te gustaron las fotos?</h2>
     <p class="sub" id="don-texto">
       Apoya la causa y ayúdanos a crecer.<br>
-      Cada aporte entre <b style="color:var(--acento)">$500</b> y
-      <b style="color:var(--acento)">$5.000</b> pesos chilenos hace la diferencia.
+      Elige cuánto quieres donar — desde
+      <b style="color:var(--acento)">$500</b> hasta
+      <b style="color:var(--acento)">$5.000</b> pesos chilenos.
     </p>
 
-    <div class="montos">
-      <button class="monto-btn m500"  data-m="500"  onclick="elegirMonto(this)">
-        $500 <small>Apoyo inicial</small>
-      </button>
-      <button class="monto-btn m1000" data-m="1000" onclick="elegirMonto(this)">
-        $1.000 <small>Colaborador</small>
-      </button>
-      <button class="monto-btn m2000" data-m="2000" onclick="elegirMonto(this)">
-        $2.000 <small>Gran aporte</small>
-      </button>
-      <button class="monto-btn m5000" data-m="5000" onclick="elegirMonto(this)">
-        $5.000 <small>Héroe máximo</small>
-      </button>
+    <div class="montos" id="montos-grid">
+      <button class="monto-btn m500"  data-m="500"  onclick="elegirMonto(this)">$500<small>Apoyo inicial</small></button>
+      <button class="monto-btn m1000" data-m="1000" onclick="elegirMonto(this)">$1.000<small>Colaborador</small></button>
+      <button class="monto-btn m2000" data-m="2000" onclick="elegirMonto(this)">$2.000<small>Gran aporte</small></button>
+      <button class="monto-btn m5000" data-m="5000" onclick="elegirMonto(this)">$5.000<small>Héroe máximo</small></button>
       <div class="monto-libre">
         <input type="number" id="monto-custom" min="500" max="5000" step="100"
                placeholder="Otro monto ($500 – $5.000)">
@@ -379,10 +408,35 @@ footer{
       </div>
     </div>
 
-    <div class="donacion-gracias" id="don-gracias">
-      🎉 ¡Gracias! Redirigiendo al pago de <strong id="don-monto-txt"></strong>…
+    <!-- Panel de datos de transferencia (aparece al elegir monto) -->
+    <div class="transferencia" id="trans-panel">
+      <h3>Datos para transferir</h3>
+      <div class="trans-monto" id="trans-monto-txt"></div>
+      <div class="trans-fila">
+        <span class="trans-label">Banco</span>
+        <span class="trans-valor" id="trans-banco">BancoEstado</span>
+      </div>
+      <div class="trans-fila">
+        <span class="trans-label">Tipo de cuenta</span>
+        <span class="trans-valor">CuentaRUT</span>
+      </div>
+      <div class="trans-fila">
+        <span class="trans-label">RUT</span>
+        <span class="trans-valor">
+          <span id="trans-rut">23.669.261-2</span>
+          <button class="copiar-btn" onclick="copiar('trans-rut',this)">copiar</button>
+        </span>
+      </div>
+      <div class="trans-fila">
+        <span class="trans-label">Nombre</span>
+        <span class="trans-valor">Cristóbal</span>
+      </div>
+      <p class="trans-aviso">
+        Una vez realizada la transferencia, ¡muchas gracias por tu apoyo! 🙌<br>
+        Cada aporte ayuda a seguir creciendo.
+      </p>
     </div>
-    <p class="donacion-nota" id="don-nota">Serás redirigido al link de pago con el monto elegido.</p>
+
     <button class="donacion-cerrar" onclick="cerrarDonacion()">
       Seguir explorando las fotos →
     </button>
@@ -391,23 +445,24 @@ footer{
 
 <script>
 "use strict";
-// ─── config donacion (se sobreescribe desde /api/config) ───
-let LINK_PAGO = "";
-let CUENTA_RUT = "";
+let CUENTA_RUT = "23.669.261-2";
+let BANCO      = "BancoEstado";
 
 // ─── donacion ───
-let _donOrigen = "";
 function abrirDonacion(origen){
-  _donOrigen = origen || "";
   document.getElementById("donacion-bg").classList.add("activo");
 }
 function cerrarDonacion(){
   document.getElementById("donacion-bg").classList.remove("activo");
+  // resetear
+  document.querySelectorAll(".monto-btn.elegido").forEach(b=>b.classList.remove("elegido"));
+  document.getElementById("trans-panel").classList.remove("visible");
+  document.getElementById("monto-custom").value = "";
 }
 function elegirMonto(btn){
   document.querySelectorAll(".monto-btn.elegido").forEach(b=>b.classList.remove("elegido"));
   btn.classList.add("elegido");
-  irAPagar(parseInt(btn.dataset.m));
+  mostrarTransferencia(parseInt(btn.dataset.m));
 }
 function donarCustom(){
   const v = parseInt(document.getElementById("monto-custom").value);
@@ -415,29 +470,25 @@ function donarCustom(){
     alert("El monto debe estar entre $500 y $5.000 pesos chilenos.");
     return;
   }
-  irAPagar(v);
+  mostrarTransferencia(v);
 }
-function irAPagar(monto){
-  document.getElementById("don-monto-txt").textContent = "$"+monto.toLocaleString("es-CL");
-  document.getElementById("don-gracias").style.display  = "block";
-  document.getElementById("don-nota").style.display     = "none";
-  setTimeout(()=>{
-    // Si hay link de pago configurado, abrirlo con el monto
-    const url = LINK_PAGO || CUENTA_RUT || null;
-    if(url){
-      try{
-        const u = new URL(url);
-        u.searchParams.set("amount", monto);
-        window.open(u.toString(),"_blank");
-      }catch{
-        window.open(url,"_blank");
-      }
-    }
-    document.getElementById("don-gracias").style.display = "none";
-    document.getElementById("don-nota").style.display    = "block";
-    document.querySelectorAll(".monto-btn.elegido").forEach(b=>b.classList.remove("elegido"));
-    cerrarDonacion();
-  }, 1400);
+function mostrarTransferencia(monto){
+  document.getElementById("trans-monto-txt").textContent =
+    "$" + monto.toLocaleString("es-CL") + " CLP";
+  document.getElementById("trans-rut").textContent   = CUENTA_RUT;
+  document.getElementById("trans-banco").textContent = BANCO;
+  document.getElementById("trans-panel").classList.add("visible");
+  // scroll suave al panel
+  document.getElementById("trans-panel").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function copiar(id, btn){
+  const txt = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(txt).then(()=>{
+    btn.textContent = "✓ copiado";
+    btn.style.background = "var(--acento)";
+    btn.style.color = "var(--negro)";
+    setTimeout(()=>{ btn.textContent="copiar"; btn.style.background=""; btn.style.color=""; }, 1800);
+  });
 }
 
 // aparece al cargar
@@ -490,7 +541,7 @@ document.getElementById("lightbox").addEventListener("click", e=>{
   if(e.target===e.currentTarget)cerrarLightbox();
 });
 document.addEventListener("keydown", e=>{
-  if(e.key==="Escape")cerrarLightbox();
+  if(e.key==="Escape"){ cerrarLightbox(); cerrarDonacion(); }
 });
 
 function descargarActual(){ descargarFoto(_fotoActual); }
@@ -503,15 +554,11 @@ function descargarFoto(enc, e){
   setTimeout(()=>abrirDonacion("descarga"),1200);
 }
 
-// config
+// config desde servidor (sobreescribe defaults)
 fetch("/api/config").then(r=>r.json()).then(c=>{
   if(c.donacion){
-    if(c.donacion.mercado_pago) LINK_PAGO   = c.donacion.mercado_pago;
-    if(c.donacion.cuenta_rut)  CUENTA_RUT  = c.donacion.cuenta_rut;
-    if(c.donacion.mensaje){
-      const p = document.getElementById("don-texto");
-      if(p) p.innerHTML = c.donacion.mensaje;
-    }
+    if(c.donacion.cuenta_rut) CUENTA_RUT = c.donacion.cuenta_rut;
+    if(c.donacion.banco)      BANCO      = c.donacion.banco;
   }
 });
 
