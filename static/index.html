@@ -376,16 +376,18 @@ function renderFotos(fotos){
   g.innerHTML="";
   document.getElementById("empty-galeria").style.display = fotos.length?"none":"block";
   for(const f of fotos){
-    const enc = encodeURIComponent(f.nombre);
-    const c   = document.createElement("div");
+    const enc  = encodeURIComponent(f.nombre);
+    const src  = f.url || ("/foto/"+enc);
+    const dlUrl= f.url ? f.url : ("/foto/"+enc+"?dl=1");
+    const c    = document.createElement("div");
     c.className="foto-card";
     c.innerHTML=`
       ${f.numero?`<div class="foto-num-badge">#${f.numero}</div>`:""}
-      <img src="/foto/${enc}" loading="lazy" alt="">
+      <img src="${src}" loading="lazy" alt="">
       <div class="foto-overlay">
         <div class="overlay-btns">
-          <button class="btn" onclick="abrirLightbox('${enc}',event)">🔍 Ver</button>
-          <button class="btn ghost" onclick="descargarFoto('${enc}',event)">⬇</button>
+          <button class="btn" onclick="abrirLightboxUrl('${src}','${dlUrl}',event)">🔍 Ver</button>
+          <button class="btn ghost" onclick="descargarUrl('${dlUrl}',event)">⬇</button>
         </div>
       </div>`;
     g.appendChild(c);
@@ -403,10 +405,17 @@ function limpiarFiltro(){
 }
 
 // ── LIGHTBOX ─────────────────────────────────────────────────────────────────
+let _dlActual="";
 function abrirLightbox(enc,e){
   if(e)e.stopPropagation();
-  _fotoActual=enc;
-  document.getElementById("lb-img").src="/foto/"+enc;
+  _fotoActual="/foto/"+enc; _dlActual="/foto/"+enc+"?dl=1";
+  document.getElementById("lb-img").src=_fotoActual;
+  document.getElementById("lightbox").classList.add("activo");
+}
+function abrirLightboxUrl(src,dlUrl,e){
+  if(e)e.stopPropagation();
+  _fotoActual=src; _dlActual=dlUrl;
+  document.getElementById("lb-img").src=src;
   document.getElementById("lightbox").classList.add("activo");
 }
 function cerrarLightbox(){
@@ -415,13 +424,14 @@ function cerrarLightbox(){
 }
 document.getElementById("lightbox").addEventListener("click",e=>{if(e.target===e.currentTarget)cerrarLightbox()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){cerrarLightbox();cerrarDonacion();}});
-function descargarActual(){descargarFoto(_fotoActual);}
-function descargarFoto(enc,e){
+function descargarActual(){descargarUrl(_dlActual);}
+function descargarUrl(url,e){
   if(e)e.stopPropagation();
-  const a=document.createElement("a");a.href="/foto/"+enc+"?dl=1";a.download="";
+  const a=document.createElement("a");a.href=url;a.download="";
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(abrirDonacion,1200);
 }
+function descargarFoto(enc,e){ descargarUrl("/foto/"+enc+"?dl=1",e); }
 
 // ── DONACIÓN ─────────────────────────────────────────────────────────────────
 function abrirDonacion(){document.getElementById("donacion-bg").classList.add("activo");}
