@@ -5,374 +5,233 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>fotos.palmap</title>
 <style>
-/* ═══════════════════════════════════════
-   BASE
-═══════════════════════════════════════ */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --negro:#0a0a0a;
-  --gris1:#111;
-  --gris2:#1a1a1a;
-  --gris3:#2a2a2a;
-  --blanco:#f5f5f5;
-  --acento:#e8c97a;        /* dorado cálido */
-  --acento2:#c9a84c;
-  --texto:#d4d4d4;
-  --radio:4px;
-  --sombra:0 8px 32px rgba(0,0,0,.7);
+  --negro:#0a0a0a; --gris1:#111; --gris2:#1a1a1a; --gris3:#2a2a2a;
+  --blanco:#f5f5f5; --acento:#e8c97a; --acento2:#c9a84c;
+  --texto:#d4d4d4; --radio:6px; --sombra:0 8px 32px rgba(0,0,0,.7);
 }
 html{scroll-behavior:smooth}
-body{
-  background:var(--negro);
-  color:var(--texto);
-  font-family:'Segoe UI',system-ui,sans-serif;
-  min-height:100vh;
-  overflow-x:hidden;
-}
-a{color:inherit;text-decoration:none}
+body{background:var(--negro);color:var(--texto);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
 
-/* ═══════════════════════════════════════
-   HEADER
-═══════════════════════════════════════ */
-header{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 32px;height:64px;
-  background:rgba(10,10,10,.88);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid rgba(232,201,122,.12);
-}
-.logo{
-  font-size:1.35rem;font-weight:300;letter-spacing:4px;
-  text-transform:uppercase;color:var(--blanco);
-}
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:60px;background:rgba(10,10,10,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(232,201,122,.12)}
+.logo{font-size:1.2rem;font-weight:300;letter-spacing:4px;text-transform:uppercase;color:var(--blanco);cursor:pointer}
 .logo b{color:var(--acento);font-weight:700}
-.nav-btns{display:flex;gap:10px;align-items:center}
-.btn{
-  display:inline-flex;align-items:center;gap:6px;
-  border:none;cursor:pointer;
-  padding:9px 20px;border-radius:var(--radio);
-  font-size:.82rem;font-weight:600;letter-spacing:.5px;
-  text-transform:uppercase;transition:.2s;
-  color:var(--negro);background:var(--acento);
-}
+.btn{display:inline-flex;align-items:center;gap:5px;border:none;cursor:pointer;padding:8px 18px;border-radius:var(--radio);font-size:.8rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:.2s;color:var(--negro);background:var(--acento)}
 .btn:hover{background:var(--acento2);transform:translateY(-1px)}
-.btn.ghost{
-  background:transparent;color:var(--texto);
-  border:1px solid rgba(255,255,255,.18);
-}
+.btn.ghost{background:transparent;color:var(--texto);border:1px solid rgba(255,255,255,.18)}
 .btn.ghost:hover{border-color:var(--acento);color:var(--acento)}
-.btn.rojo{background:#c0392b;color:#fff}
-.btn.rojo:hover{background:#a93226}
 
-/* ═══════════════════════════════════════
-   HERO
-═══════════════════════════════════════ */
-.hero{
-  height:100vh;
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  text-align:center;padding:0 20px;
-  background:radial-gradient(ellipse 80% 60% at 50% 40%,
-    rgba(232,201,122,.06) 0%,transparent 70%);
-  position:relative;
-}
-.hero::after{
-  content:'';position:absolute;bottom:0;left:0;right:0;height:120px;
-  background:linear-gradient(transparent,var(--negro));
-}
-.hero-eyebrow{
-  font-size:.72rem;letter-spacing:5px;text-transform:uppercase;
-  color:var(--acento);margin-bottom:20px;
-}
-.hero h1{
-  font-size:clamp(2.4rem,7vw,5.5rem);
-  font-weight:200;letter-spacing:2px;line-height:1.1;
-  color:var(--blanco);margin-bottom:16px;
-}
+/* VISTAS */
+.vista{display:none}
+.vista.activa{display:block}
+
+/* ── INICIO ── */
+#v-inicio{}
+.hero{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(232,201,122,.06) 0%,transparent 70%);position:relative}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(transparent,var(--negro))}
+.hero-eyebrow{font-size:.7rem;letter-spacing:5px;text-transform:uppercase;color:var(--acento);margin-bottom:18px}
+.hero h1{font-size:clamp(2.2rem,6vw,5rem);font-weight:200;letter-spacing:2px;line-height:1.1;color:var(--blanco);margin-bottom:14px}
 .hero h1 strong{font-weight:700;color:var(--acento)}
-.hero p{
-  font-size:1rem;opacity:.6;max-width:420px;line-height:1.7;
-  margin-bottom:36px;
-}
-.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.scroll-hint{
-  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
-  display:flex;flex-direction:column;align-items:center;gap:6px;
-  font-size:.7rem;letter-spacing:3px;text-transform:uppercase;opacity:.35;
-  animation:bounce 2s infinite;
-}
-.scroll-hint svg{width:18px;height:18px;stroke:currentColor;fill:none}
-@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}
-  50%{transform:translateX(-50%) translateY(6px)}}
+.hero p{font-size:.95rem;opacity:.6;max-width:400px;line-height:1.7;margin-bottom:32px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;opacity:.3;animation:bounce 2s infinite}
+.scroll-hint svg{width:16px;height:16px;stroke:currentColor;fill:none}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
 
-/* ═══════════════════════════════════════
-   SECCIÓN GALERÍA
-═══════════════════════════════════════ */
-.seccion{padding:80px 32px 60px;max-width:1300px;margin:0 auto}
-.seccion-header{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:40px;flex-wrap:wrap;gap:12px;
-}
-.seccion-title{
-  font-size:.7rem;letter-spacing:5px;text-transform:uppercase;color:var(--acento);
-}
-.foto-count{font-size:.8rem;opacity:.4;letter-spacing:1px}
+/* secciones en inicio */
+.secciones-wrap{max-width:1100px;margin:0 auto;padding:80px 24px 60px}
+.sec-titulo{font-size:.68rem;letter-spacing:5px;text-transform:uppercase;color:var(--acento);margin-bottom:32px}
+.secciones-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.seccion-card{background:var(--gris2);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:32px 20px;text-align:center;cursor:pointer;transition:.25s}
+.seccion-card:hover{border-color:var(--acento);transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.seccion-card .ic{font-size:2.6rem;margin-bottom:12px}
+.seccion-card h3{font-size:1rem;font-weight:400;color:var(--blanco);letter-spacing:1px}
+.seccion-card .n-eventos{font-size:.72rem;opacity:.35;margin-top:6px;letter-spacing:.5px}
 
-/* grilla masonry CSS */
-.galeria{
-  columns:4 220px;
-  column-gap:12px;
-}
-.foto-card{
-  break-inside:avoid;
-  margin-bottom:12px;
-  position:relative;
-  overflow:hidden;
-  border-radius:var(--radio);
-  background:var(--gris2);
-  cursor:pointer;
-  transition:transform .3s;
-}
+/* ── SECCIÓN (lista eventos) ── */
+#v-seccion{}
+.page-header{max-width:1100px;margin:0 auto;padding:88px 24px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.back-btn{background:transparent;border:1px solid rgba(255,255,255,.15);color:#888;border-radius:var(--radio);padding:7px 14px;cursor:pointer;font-size:.78rem;transition:.2s}
+.back-btn:hover{border-color:var(--acento);color:var(--acento)}
+.page-title{font-size:1.6rem;font-weight:200;color:var(--blanco);letter-spacing:2px}
+.page-title span{color:var(--acento)}
+.eventos-wrap{max-width:1100px;margin:0 auto;padding:32px 24px 60px}
+.eventos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.evento-card{background:var(--gris2);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:24px 20px;cursor:pointer;transition:.25s;position:relative;overflow:hidden}
+.evento-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--acento),var(--acento2));transform:scaleX(0);transition:.3s;transform-origin:left}
+.evento-card:hover{border-color:rgba(232,201,122,.3);transform:translateY(-2px)}
+.evento-card:hover::before{transform:scaleX(1)}
+.evento-card h3{font-size:1rem;font-weight:500;color:var(--blanco);margin-bottom:8px}
+.evento-card .fecha{font-size:.75rem;color:var(--acento);opacity:.8;margin-bottom:6px;letter-spacing:.5px}
+.evento-card .desc{font-size:.8rem;opacity:.45;line-height:1.5}
+.evento-card .n-fotos{font-size:.7rem;opacity:.3;margin-top:10px;letter-spacing:.5px}
+
+/* ── EVENTO (galería) ── */
+#v-evento{}
+.galeria-header{max-width:1200px;margin:0 auto;padding:88px 24px 0;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.galeria-info h2{font-size:1.4rem;font-weight:200;color:var(--blanco)}
+.galeria-info .meta{font-size:.78rem;opacity:.4;margin-top:4px;letter-spacing:.5px}
+.buscar-numero{display:flex;gap:8px;align-items:center;margin-top:8px}
+.buscar-numero input{background:var(--gris2);border:1px solid var(--gris3);border-radius:var(--radio);padding:8px 14px;color:var(--blanco);font-size:.9rem;width:140px;outline:none;transition:.2s}
+.buscar-numero input:focus{border-color:var(--acento)}
+.buscar-numero .btn{padding:8px 14px;font-size:.78rem}
+.buscar-numero .btn.ghost{padding:8px 10px}
+
+.galeria{max-width:1200px;margin:0 auto;padding:28px 24px 60px;columns:4 220px;column-gap:12px}
+.foto-card{break-inside:avoid;margin-bottom:12px;position:relative;overflow:hidden;border-radius:var(--radio);background:var(--gris2);cursor:pointer;transition:transform .3s}
 .foto-card:hover{transform:scale(1.015)}
-.foto-card img{
-  width:100%;display:block;
-  transition:transform .5s;
-}
+.foto-card img{width:100%;display:block;transition:transform .5s}
 .foto-card:hover img{transform:scale(1.04)}
-.foto-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 55%);
-  opacity:0;transition:opacity .3s;
-  display:flex;flex-direction:column;justify-content:flex-end;
-  padding:16px;
-}
+.foto-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 55%);opacity:0;transition:opacity .3s;display:flex;flex-direction:column;justify-content:flex-end;padding:14px}
 .foto-card:hover .foto-overlay{opacity:1}
-.overlay-btns{display:flex;gap:8px}
-.overlay-btns .btn{
-  flex:1;padding:8px 10px;font-size:.75rem;
-  background:rgba(232,201,122,.9);
-}
-.overlay-btns .btn.ghost{
-  background:rgba(255,255,255,.12);color:#fff;border:none;
-}
+.foto-num-badge{position:absolute;top:8px;right:8px;background:var(--acento);color:var(--negro);font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:4px;letter-spacing:.5px}
+.overlay-btns{display:flex;gap:6px}
+.overlay-btns .btn{flex:1;padding:7px 8px;font-size:.72rem;background:rgba(232,201,122,.9)}
+.overlay-btns .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:none}
 .overlay-btns .btn.ghost:hover{background:rgba(255,255,255,.22)}
 
-#vacio{
-  grid-column:1/-1;text-align:center;padding:80px 20px;
-  font-size:.9rem;opacity:.45;letter-spacing:1px;
-  display:none;
-}
+#vacio-evento{text-align:center;padding:80px 20px;font-size:.88rem;opacity:.4;letter-spacing:1px;display:none}
 
-/* ═══════════════════════════════════════
-   VISOR LIGHTBOX
-═══════════════════════════════════════ */
-.lightbox{
-  display:none;position:fixed;inset:0;z-index:300;
-  background:rgba(0,0,0,.96);
-  align-items:center;justify-content:center;
-  flex-direction:column;
-}
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.96);align-items:center;justify-content:center;flex-direction:column}
 .lightbox.activo{display:flex}
-.lightbox img{
-  max-width:92vw;max-height:84vh;
-  object-fit:contain;border-radius:var(--radio);
-  box-shadow:var(--sombra);
-}
-.lightbox-acciones{
-  display:flex;gap:12px;margin-top:20px;
-}
-.lightbox-cerrar{
-  position:absolute;top:20px;right:24px;
-  background:transparent;border:none;cursor:pointer;
-  color:rgba(255,255,255,.5);font-size:2rem;line-height:1;
-  transition:color .2s;
-}
+.lightbox img{max-width:92vw;max-height:84vh;object-fit:contain;border-radius:var(--radio);box-shadow:var(--sombra)}
+.lightbox-acciones{display:flex;gap:10px;margin-top:18px}
+.lightbox-cerrar{position:absolute;top:18px;right:22px;background:transparent;border:none;cursor:pointer;color:rgba(255,255,255,.4);font-size:2rem;line-height:1;transition:.2s}
 .lightbox-cerrar:hover{color:#fff}
 
-/* ═══════════════════════════════════════
-   MODAL DONACIÓN
-═══════════════════════════════════════ */
-.donacion-bg{
-  display:none;position:fixed;inset:0;z-index:400;
-  background:rgba(0,0,0,.82);
-  align-items:center;justify-content:center;padding:16px;
-  overflow-y:auto;
-}
+/* MODAL DONACIÓN */
+.donacion-bg{display:none;position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.82);align-items:center;justify-content:center;padding:16px;overflow-y:auto}
 .donacion-bg.activo{display:flex}
-.donacion-caja{
-  background:var(--gris1);
-  width:100%;max-width:460px;border-radius:12px;
-  padding:36px 30px;text-align:center;
-  box-shadow:var(--sombra);
-  border:1px solid rgba(232,201,122,.2);
-  animation:aparecer .3s ease;
-  margin:auto;
-}
+.donacion-caja{background:var(--gris1);width:100%;max-width:450px;border-radius:12px;padding:32px 26px;text-align:center;box-shadow:var(--sombra);border:1px solid rgba(232,201,122,.2);animation:aparecer .3s ease;margin:auto}
 @keyframes aparecer{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.donacion-caja .emoji{font-size:2.6rem;margin-bottom:12px}
-.donacion-caja h2{
-  font-size:1.4rem;font-weight:300;color:var(--blanco);
-  margin-bottom:8px;letter-spacing:1px;
-}
-.donacion-caja .sub{
-  font-size:.85rem;opacity:.6;line-height:1.6;margin-bottom:24px;
-}
-.montos{
-  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;
-}
-.monto-btn{
-  border:none;cursor:pointer;border-radius:8px;padding:18px 10px;
-  font-size:1.1rem;font-weight:800;color:#fff;
-  transition:transform .15s,filter .15s;
-  display:flex;flex-direction:column;align-items:center;gap:4px;
-}
+.donacion-caja .emoji{font-size:2.4rem;margin-bottom:10px}
+.donacion-caja h2{font-size:1.3rem;font-weight:300;color:var(--blanco);margin-bottom:8px}
+.donacion-caja .sub{font-size:.83rem;opacity:.6;line-height:1.6;margin-bottom:22px}
+.montos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.monto-btn{border:none;cursor:pointer;border-radius:8px;padding:16px 8px;font-size:1.05rem;font-weight:800;color:#fff;transition:.15s;display:flex;flex-direction:column;align-items:center;gap:3px}
 .monto-btn:hover{transform:scale(1.05);filter:brightness(1.15)}
-.monto-btn small{font-size:.65rem;font-weight:400;opacity:.8;letter-spacing:.5px}
-.monto-btn.m500 {background:linear-gradient(135deg,#2e7d32,#43a047)}
+.monto-btn small{font-size:.62rem;font-weight:400;opacity:.8}
+.monto-btn.m500{background:linear-gradient(135deg,#2e7d32,#43a047)}
 .monto-btn.m1000{background:linear-gradient(135deg,#1565c0,#1e88e5)}
 .monto-btn.m2000{background:linear-gradient(135deg,#6a1b9a,#8e24aa)}
 .monto-btn.m5000{background:linear-gradient(135deg,#bf360c,#f4511e)}
 .monto-btn.elegido{outline:3px solid var(--acento);transform:scale(1.05)}
-.monto-libre{
-  grid-column:1/-1;display:flex;gap:8px;
-  background:var(--gris3);border-radius:8px;padding:10px;
-}
-.monto-libre input{
-  flex:1;border:none;border-radius:6px;padding:10px 12px;
-  background:var(--negro);color:var(--blanco);font-size:.95rem;
-  outline:1px solid transparent;transition:.2s;
-}
+.monto-libre{grid-column:1/-1;display:flex;gap:8px;background:var(--gris3);border-radius:8px;padding:9px}
+.monto-libre input{flex:1;border:none;border-radius:6px;padding:9px 11px;background:var(--negro);color:var(--blanco);font-size:.9rem;outline:1px solid transparent;transition:.2s}
 .monto-libre input:focus{outline-color:var(--acento)}
-.monto-libre .btn{padding:10px 16px;font-size:.8rem;white-space:nowrap}
-
-/* panel de transferencia */
-.transferencia{
-  display:none;
-  background:var(--gris2);border-radius:10px;
-  padding:20px;margin-bottom:18px;
-  border:1px solid rgba(232,201,122,.25);
-  text-align:left;
-  animation:aparecer .25s ease;
-}
+.monto-libre .btn{padding:9px 14px;font-size:.78rem;white-space:nowrap}
+.transferencia{display:none;background:var(--gris2);border-radius:10px;padding:18px;margin-bottom:16px;border:1px solid rgba(232,201,122,.25);text-align:left;animation:aparecer .25s ease}
 .transferencia.visible{display:block}
-.transferencia h3{
-  font-size:.7rem;letter-spacing:3px;text-transform:uppercase;
-  color:var(--acento);margin-bottom:14px;text-align:center;
-}
-.trans-fila{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);
-  font-size:.88rem;
-}
-.trans-fila:last-child{border-bottom:none}
-.trans-label{opacity:.45;font-size:.78rem;letter-spacing:.5px}
-.trans-valor{
-  font-weight:600;color:var(--blanco);
-  display:flex;align-items:center;gap:8px;
-}
-.trans-monto{
-  font-size:1.3rem;font-weight:800;color:var(--acento);
-  text-align:center;padding:10px 0 6px;
-}
-.copiar-btn{
-  background:var(--gris3);border:none;cursor:pointer;
-  color:#888;border-radius:4px;padding:3px 8px;font-size:.7rem;
-  transition:.2s;
-}
+.transferencia h3{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--acento);margin-bottom:12px;text-align:center}
+.trans-monto{font-size:1.3rem;font-weight:800;color:var(--acento);text-align:center;padding:8px 0}
+.trans-fila{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.85rem}
+.trans-fila:last-child{border:none}
+.trans-label{opacity:.4;font-size:.75rem}
+.trans-valor{font-weight:600;color:var(--blanco);display:flex;align-items:center;gap:7px}
+.copiar-btn{background:var(--gris3);border:none;cursor:pointer;color:#888;border-radius:4px;padding:3px 7px;font-size:.68rem;transition:.2s}
 .copiar-btn:hover{background:var(--acento);color:var(--negro)}
-.trans-aviso{
-  margin-top:12px;font-size:.75rem;opacity:.4;text-align:center;line-height:1.5;
-}
-.donacion-cerrar{
-  background:transparent;border:none;cursor:pointer;
-  color:rgba(255,255,255,.35);font-size:.8rem;
-  text-decoration:underline;letter-spacing:.5px;
-  transition:color .2s;display:block;margin:0 auto;
-}
+.trans-aviso{margin-top:10px;font-size:.72rem;opacity:.35;text-align:center;line-height:1.5}
+.donacion-cerrar{background:transparent;border:none;cursor:pointer;color:rgba(255,255,255,.3);font-size:.78rem;text-decoration:underline;display:block;margin:0 auto;transition:color .2s}
 .donacion-cerrar:hover{color:var(--texto)}
 
-/* ═══════════════════════════════════════
-   FOOTER
-═══════════════════════════════════════ */
-footer{
-  text-align:center;padding:40px 20px;
-  border-top:1px solid rgba(255,255,255,.06);
-  font-size:.75rem;opacity:.3;letter-spacing:2px;
-}
-
-/* ═══════════════════════════════════════
-   LOADER
-═══════════════════════════════════════ */
-.loader{
-  display:flex;justify-content:center;padding:60px;
-  grid-column:1/-1;
-}
-.loader span{
-  width:8px;height:8px;border-radius:50%;background:var(--acento);
-  margin:0 4px;animation:pulso .9s ease-in-out infinite;
-}
+/* LOADER */
+.loader{display:flex;justify-content:center;padding:60px}
+.loader span{width:7px;height:7px;border-radius:50%;background:var(--acento);margin:0 3px;animation:pulso .9s ease-in-out infinite}
 .loader span:nth-child(2){animation-delay:.15s}
 .loader span:nth-child(3){animation-delay:.3s}
-@keyframes pulso{0%,100%{transform:scale(.6);opacity:.3}
-  50%{transform:scale(1.2);opacity:1}}
+@keyframes pulso{0%,100%{transform:scale(.6);opacity:.3}50%{transform:scale(1.2);opacity:1}}
 
-/* ═══════════════════════════════════════
-   RESPONSIVE
-═══════════════════════════════════════ */
+/* sin contenido */
+.empty-state{text-align:center;padding:70px 20px;opacity:.35;font-size:.88rem;letter-spacing:1px}
+
+footer{text-align:center;padding:36px 20px;border-top:1px solid rgba(255,255,255,.05);font-size:.72rem;opacity:.25;letter-spacing:2px}
+
 @media(max-width:600px){
-  header{padding:0 16px}
-  .logo{font-size:1.1rem;letter-spacing:2px}
-  .seccion{padding:60px 16px 40px}
+  header{padding:0 14px}
+  .logo{font-size:1rem;letter-spacing:2px}
   .galeria{columns:2 150px}
-  .montos{grid-template-columns:1fr 1fr}
-  .hero h1{font-size:2.2rem}
+  .secciones-grid{grid-template-columns:1fr 1fr}
+  .eventos-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
 <header>
-  <div class="logo">fotos<b>.</b>palmap</div>
-  <div class="nav-btns">
-    <button class="btn ghost" onclick="abrirDonacion('header')">♥ Apoyar</button>
+  <div class="logo" onclick="irInicio()">fotos<b>.</b>palmap</div>
+  <div style="display:flex;gap:8px">
+    <button class="btn ghost" onclick="abrirDonacion()">♥ Apoyar</button>
   </div>
 </header>
 
-<!-- HERO -->
-<section class="hero" id="inicio">
-  <div class="hero-eyebrow">Galería fotográfica</div>
-  <h1>Cada foto<br><strong>cuenta una historia</strong></h1>
-  <p>Descubre, explora y descarga libremente. Sin registro, sin límites.</p>
-  <div class="hero-btns">
-    <button class="btn" onclick="document.getElementById('galeria-sec').scrollIntoView({behavior:'smooth'})">
-      Ver fotos
-    </button>
-    <button class="btn ghost" onclick="abrirDonacion('hero')">♥ Apoyar la causa</button>
-  </div>
-  <div class="scroll-hint">
-    <svg viewBox="0 0 24 24" stroke-width="1.5"><polyline points="6 9 12 15 18 9"/></svg>
-    scroll
-  </div>
-</section>
+<!-- VISTA INICIO -->
+<div class="vista activa" id="v-inicio">
+  <section class="hero">
+    <div class="hero-eyebrow">Galería fotográfica</div>
+    <h1>Cada foto<br><strong>cuenta una historia</strong></h1>
+    <p>Descubre, explora y descarga libremente. Sin registro, sin límites.</p>
+    <div class="hero-btns">
+      <button class="btn" onclick="document.getElementById('secciones-sec').scrollIntoView({behavior:'smooth'})">Ver secciones</button>
+      <button class="btn ghost" onclick="abrirDonacion()">♥ Apoyar la causa</button>
+    </div>
+    <div class="scroll-hint">
+      <svg viewBox="0 0 24 24" stroke-width="1.5"><polyline points="6 9 12 15 18 9"/></svg>
+      scroll
+    </div>
+  </section>
 
-<!-- GALERÍA -->
-<div class="seccion" id="galeria-sec">
-  <div class="seccion-header">
-    <span class="seccion-title">— Colección</span>
-    <span class="foto-count" id="foto-count"></span>
-  </div>
-  <div class="galeria" id="galeria">
-    <div class="loader" id="loader">
-      <span></span><span></span><span></span>
+  <div class="secciones-wrap" id="secciones-sec">
+    <div class="sec-titulo">— Secciones</div>
+    <div class="secciones-grid" id="grid-secciones">
+      <div class="loader"><span></span><span></span><span></span></div>
+    </div>
+    <div class="empty-state" id="empty-secciones" style="display:none">
+      Aún no hay secciones. ¡Vuelve pronto!
     </div>
   </div>
-  <p id="vacio">Aún no hay fotos publicadas. ¡Vuelve pronto!</p>
+  <footer>fotos.palmap &nbsp;·&nbsp; Todos los derechos reservados</footer>
 </div>
 
-<!-- FOOTER -->
-<footer>fotos.palmap &nbsp;·&nbsp; Todos los derechos reservados</footer>
+<!-- VISTA SECCIÓN (lista de eventos) -->
+<div class="vista" id="v-seccion">
+  <div class="page-header">
+    <button class="back-btn" onclick="irInicio()">← Inicio</button>
+    <h1 class="page-title" id="sec-titulo-txt">Sección</h1>
+  </div>
+  <div class="eventos-wrap">
+    <div class="eventos-grid" id="grid-eventos">
+      <div class="loader"><span></span><span></span><span></span></div>
+    </div>
+    <div class="empty-state" id="empty-eventos" style="display:none">
+      Aún no hay eventos en esta sección.
+    </div>
+  </div>
+</div>
+
+<!-- VISTA EVENTO (fotos) -->
+<div class="vista" id="v-evento">
+  <div class="galeria-header">
+    <div>
+      <button class="back-btn" id="btn-volver-sec" onclick="">← Volver</button>
+      <div class="galeria-info" style="margin-top:12px">
+        <h2 id="ev-titulo-txt"></h2>
+        <div class="meta" id="ev-meta-txt"></div>
+      </div>
+      <div class="buscar-numero" style="margin-top:14px">
+        <input type="number" id="input-numero" placeholder="Nº camiseta" min="1" max="99">
+        <button class="btn" onclick="filtrarNumero()">Buscar</button>
+        <button class="btn ghost" onclick="limpiarFiltro()">✕</button>
+      </div>
+    </div>
+  </div>
+  <div class="galeria" id="galeria-evento"></div>
+  <div class="empty-state" id="empty-galeria" style="display:none">
+    No hay fotos en este evento aún.
+  </div>
+</div>
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox">
@@ -389,75 +248,188 @@ footer{
   <div class="donacion-caja">
     <div class="emoji">🌟</div>
     <h2>¿Te gustaron las fotos?</h2>
-    <p class="sub" id="don-texto">
-      Apoya la causa y ayúdanos a crecer.<br>
-      Elige cuánto quieres donar — desde
-      <b style="color:var(--acento)">$500</b> hasta
-      <b style="color:var(--acento)">$5.000</b> pesos chilenos.
-    </p>
-
-    <div class="montos" id="montos-grid">
+    <p class="sub">Apoya la causa y ayúdanos a crecer.<br>
+    Desde <b style="color:var(--acento)">$500</b> hasta <b style="color:var(--acento)">$5.000</b> pesos chilenos.</p>
+    <div class="montos">
       <button class="monto-btn m500"  data-m="500"  onclick="elegirMonto(this)">$500<small>Apoyo inicial</small></button>
       <button class="monto-btn m1000" data-m="1000" onclick="elegirMonto(this)">$1.000<small>Colaborador</small></button>
       <button class="monto-btn m2000" data-m="2000" onclick="elegirMonto(this)">$2.000<small>Gran aporte</small></button>
       <button class="monto-btn m5000" data-m="5000" onclick="elegirMonto(this)">$5.000<small>Héroe máximo</small></button>
       <div class="monto-libre">
-        <input type="number" id="monto-custom" min="500" max="5000" step="100"
-               placeholder="Otro monto ($500 – $5.000)">
+        <input type="number" id="monto-custom" min="500" max="5000" step="100" placeholder="Otro ($500–$5.000)">
         <button class="btn" onclick="donarCustom()">Donar</button>
       </div>
     </div>
-
-    <!-- Panel de datos de transferencia (aparece al elegir monto) -->
     <div class="transferencia" id="trans-panel">
       <h3>Datos para transferir</h3>
       <div class="trans-monto" id="trans-monto-txt"></div>
-      <div class="trans-fila">
-        <span class="trans-label">Banco</span>
-        <span class="trans-valor" id="trans-banco">BancoEstado</span>
-      </div>
-      <div class="trans-fila">
-        <span class="trans-label">Tipo de cuenta</span>
-        <span class="trans-valor">CuentaRUT</span>
-      </div>
+      <div class="trans-fila"><span class="trans-label">Banco</span><span class="trans-valor" id="trans-banco">BancoEstado</span></div>
+      <div class="trans-fila"><span class="trans-label">Tipo</span><span class="trans-valor">CuentaRUT</span></div>
       <div class="trans-fila">
         <span class="trans-label">RUT</span>
-        <span class="trans-valor">
-          <span id="trans-rut">23.669.261-2</span>
-          <button class="copiar-btn" onclick="copiar('trans-rut',this)">copiar</button>
-        </span>
+        <span class="trans-valor"><span id="trans-rut">23.669.261-2</span>
+        <button class="copiar-btn" onclick="copiar('trans-rut',this)">copiar</button></span>
       </div>
-      <div class="trans-fila">
-        <span class="trans-label">Nombre</span>
-        <span class="trans-valor">Cristóbal</span>
-      </div>
-      <p class="trans-aviso">
-        Una vez realizada la transferencia, ¡muchas gracias por tu apoyo! 🙌<br>
-        Cada aporte ayuda a seguir creciendo.
-      </p>
+      <div class="trans-fila"><span class="trans-label">Nombre</span><span class="trans-valor">Cristóbal</span></div>
+      <p class="trans-aviso">¡Muchas gracias por tu apoyo! 🙌</p>
     </div>
-
-    <button class="donacion-cerrar" onclick="cerrarDonacion()">
-      Seguir explorando las fotos →
-    </button>
+    <button class="donacion-cerrar" onclick="cerrarDonacion()">Seguir explorando →</button>
   </div>
 </div>
 
 <script>
 "use strict";
 let CUENTA_RUT = "23.669.261-2";
-let BANCO      = "BancoEstado";
+let BANCO = "BancoEstado";
+let _seccionActual = null;
+let _eventoActual  = null;
+let _fotosEvento   = [];
+let _fotoActual    = "";
 
-// ─── donacion ───
-function abrirDonacion(origen){
-  document.getElementById("donacion-bg").classList.add("activo");
+// ── NAVEGACIÓN ──────────────────────────────────────────────────────────────
+function mostrar(id){
+  document.querySelectorAll(".vista").forEach(v=>v.classList.remove("activa"));
+  document.getElementById(id).classList.add("activa");
+  window.scrollTo({top:0, behavior:"smooth"});
 }
+function irInicio(){
+  mostrar("v-inicio");
+  cargarSecciones();
+}
+
+// ── SECCIONES ───────────────────────────────────────────────────────────────
+async function cargarSecciones(){
+  const r = await fetch("/api/secciones");
+  const d = await r.json();
+  const g = document.getElementById("grid-secciones");
+  g.innerHTML = "";
+  document.getElementById("empty-secciones").style.display = d.secciones.length?"none":"block";
+  for(const s of d.secciones){
+    const nEv = await fetch("/api/eventos?seccion="+s.id).then(r=>r.json()).then(d=>d.eventos.length);
+    const c = document.createElement("div");
+    c.className="seccion-card";
+    c.innerHTML=`<div class="ic">${s.icono||"📁"}</div><h3>${s.nombre}</h3><div class="n-eventos">${nEv} evento${nEv!==1?"s":""}</div>`;
+    c.onclick=()=>abrirSeccion(s);
+    g.appendChild(c);
+  }
+}
+
+function abrirSeccion(s){
+  _seccionActual = s;
+  document.getElementById("sec-titulo-txt").innerHTML = `<span>${s.icono}</span> ${s.nombre}`;
+  mostrar("v-seccion");
+  cargarEventos(s.id);
+}
+
+// ── EVENTOS ─────────────────────────────────────────────────────────────────
+async function cargarEventos(secId){
+  const r = await fetch("/api/eventos?seccion="+secId);
+  const d = await r.json();
+  const g = document.getElementById("grid-eventos");
+  g.innerHTML="";
+  document.getElementById("empty-eventos").style.display = d.eventos.length?"none":"block";
+  for(const e of d.eventos){
+    const nF = await fetch("/api/fotos-evento?evento="+e.id).then(r=>r.json()).then(d=>d.fotos.length);
+    const c = document.createElement("div");
+    c.className="evento-card";
+    c.innerHTML=`
+      <h3>${e.nombre}</h3>
+      ${e.fecha?`<div class="fecha">📅 ${formatFecha(e.fecha)}</div>`:""}
+      ${e.descripcion?`<div class="desc">${e.descripcion}</div>`:""}
+      <div class="n-fotos">${nF} foto${nF!==1?"s":""}</div>`;
+    c.onclick=()=>abrirEvento(e);
+    g.appendChild(c);
+  }
+}
+
+function formatFecha(f){
+  if(!f) return "";
+  try{ return new Date(f+"T12:00:00").toLocaleDateString("es-CL",{day:"numeric",month:"long",year:"numeric"}); }
+  catch{ return f; }
+}
+
+// ── GALERÍA EVENTO ───────────────────────────────────────────────────────────
+async function abrirEvento(e){
+  _eventoActual = e;
+  document.getElementById("ev-titulo-txt").textContent = e.nombre;
+  document.getElementById("ev-meta-txt").textContent =
+    (e.fecha?formatFecha(e.fecha)+" · ":"") + (e.descripcion||"");
+  document.getElementById("btn-volver-sec").onclick = ()=>{
+    mostrar("v-seccion");
+    if(_seccionActual) cargarEventos(_seccionActual.id);
+  };
+  document.getElementById("input-numero").value="";
+  mostrar("v-evento");
+  await cargarFotosEvento(e.id, "");
+}
+
+async function cargarFotosEvento(evId, numero){
+  const url = "/api/fotos-evento?evento="+evId+(numero?"&numero="+numero:"");
+  const r   = await fetch(url);
+  const d   = await r.json();
+  _fotosEvento = d.fotos;
+  renderFotos(d.fotos);
+}
+
+function renderFotos(fotos){
+  const g = document.getElementById("galeria-evento");
+  g.innerHTML="";
+  document.getElementById("empty-galeria").style.display = fotos.length?"none":"block";
+  for(const f of fotos){
+    const enc = encodeURIComponent(f.nombre);
+    const c   = document.createElement("div");
+    c.className="foto-card";
+    c.innerHTML=`
+      ${f.numero?`<div class="foto-num-badge">#${f.numero}</div>`:""}
+      <img src="/foto/${enc}" loading="lazy" alt="">
+      <div class="foto-overlay">
+        <div class="overlay-btns">
+          <button class="btn" onclick="abrirLightbox('${enc}',event)">🔍 Ver</button>
+          <button class="btn ghost" onclick="descargarFoto('${enc}',event)">⬇</button>
+        </div>
+      </div>`;
+    g.appendChild(c);
+  }
+}
+
+function filtrarNumero(){
+  const n = document.getElementById("input-numero").value.trim();
+  if(!n){ limpiarFiltro(); return; }
+  if(_eventoActual) cargarFotosEvento(_eventoActual.id, n);
+}
+function limpiarFiltro(){
+  document.getElementById("input-numero").value="";
+  if(_eventoActual) cargarFotosEvento(_eventoActual.id,"");
+}
+
+// ── LIGHTBOX ─────────────────────────────────────────────────────────────────
+function abrirLightbox(enc,e){
+  if(e)e.stopPropagation();
+  _fotoActual=enc;
+  document.getElementById("lb-img").src="/foto/"+enc;
+  document.getElementById("lightbox").classList.add("activo");
+}
+function cerrarLightbox(){
+  document.getElementById("lightbox").classList.remove("activo");
+  document.getElementById("lb-img").src="";
+}
+document.getElementById("lightbox").addEventListener("click",e=>{if(e.target===e.currentTarget)cerrarLightbox()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){cerrarLightbox();cerrarDonacion();}});
+function descargarActual(){descargarFoto(_fotoActual);}
+function descargarFoto(enc,e){
+  if(e)e.stopPropagation();
+  const a=document.createElement("a");a.href="/foto/"+enc+"?dl=1";a.download="";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(abrirDonacion,1200);
+}
+
+// ── DONACIÓN ─────────────────────────────────────────────────────────────────
+function abrirDonacion(){document.getElementById("donacion-bg").classList.add("activo");}
 function cerrarDonacion(){
   document.getElementById("donacion-bg").classList.remove("activo");
-  // resetear
   document.querySelectorAll(".monto-btn.elegido").forEach(b=>b.classList.remove("elegido"));
   document.getElementById("trans-panel").classList.remove("visible");
-  document.getElementById("monto-custom").value = "";
+  document.getElementById("monto-custom").value="";
 }
 function elegirMonto(btn){
   document.querySelectorAll(".monto-btn.elegido").forEach(b=>b.classList.remove("elegido"));
@@ -465,104 +437,37 @@ function elegirMonto(btn){
   mostrarTransferencia(parseInt(btn.dataset.m));
 }
 function donarCustom(){
-  const v = parseInt(document.getElementById("monto-custom").value);
-  if(!v||v<500||v>5000){
-    alert("El monto debe estar entre $500 y $5.000 pesos chilenos.");
-    return;
-  }
+  const v=parseInt(document.getElementById("monto-custom").value);
+  if(!v||v<500||v>5000){alert("El monto debe estar entre $500 y $5.000 pesos chilenos.");return;}
   mostrarTransferencia(v);
 }
 function mostrarTransferencia(monto){
-  document.getElementById("trans-monto-txt").textContent =
-    "$" + monto.toLocaleString("es-CL") + " CLP";
-  document.getElementById("trans-rut").textContent   = CUENTA_RUT;
-  document.getElementById("trans-banco").textContent = BANCO;
+  document.getElementById("trans-monto-txt").textContent="$"+monto.toLocaleString("es-CL")+" CLP";
+  document.getElementById("trans-rut").textContent=CUENTA_RUT;
+  document.getElementById("trans-banco").textContent=BANCO;
   document.getElementById("trans-panel").classList.add("visible");
-  // scroll suave al panel
   document.getElementById("trans-panel").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-function copiar(id, btn){
-  const txt = document.getElementById(id).textContent;
-  navigator.clipboard.writeText(txt).then(()=>{
-    btn.textContent = "✓ copiado";
-    btn.style.background = "var(--acento)";
-    btn.style.color = "var(--negro)";
-    setTimeout(()=>{ btn.textContent="copiar"; btn.style.background=""; btn.style.color=""; }, 1800);
+function copiar(id,btn){
+  navigator.clipboard.writeText(document.getElementById(id).textContent).then(()=>{
+    btn.textContent="✓";btn.style.background="var(--acento)";btn.style.color="var(--negro)";
+    setTimeout(()=>{btn.textContent="copiar";btn.style.background="";btn.style.color="";},1800);
   });
 }
 
-// aparece al cargar
-window.addEventListener("load", ()=>setTimeout(()=>abrirDonacion("load"), 1200));
-// aparece al cerrar pestaña
-window.addEventListener("beforeunload", e=>{
-  e.preventDefault();
-  e.returnValue="¿Te gustaron las fotos? Considera apoyar la causa antes de irte ♥";
-});
+window.addEventListener("load",()=>setTimeout(abrirDonacion,1200));
+window.addEventListener("beforeunload",e=>{e.preventDefault();e.returnValue="¿Querés apoyar la causa antes de irte? ♥";});
 
-// ─── galeria ───
-let _fotoActual = "";
-async function cargarFotos(){
-  const r   = await fetch("/api/fotos");
-  const d   = await r.json();
-  const gal = document.getElementById("galeria");
-  document.getElementById("loader").remove();
-  document.getElementById("foto-count").textContent =
-    d.fotos.length ? d.fotos.length+" fotos" : "";
-  document.getElementById("vacio").style.display = d.fotos.length?"none":"block";
-
-  for(const f of d.fotos){
-    const enc = encodeURIComponent(f);
-    const card = document.createElement("div");
-    card.className = "foto-card";
-    card.innerHTML = `
-      <img src="/foto/${enc}" loading="lazy" alt="" draggable="false">
-      <div class="foto-overlay">
-        <div class="overlay-btns">
-          <button class="btn" onclick="abrirLightbox('${enc}',event)">🔍 Ver</button>
-          <button class="btn ghost" onclick="descargarFoto('${enc}',event)">⬇ Descargar</button>
-        </div>
-      </div>`;
-    gal.appendChild(card);
-  }
-}
-
-// lightbox
-function abrirLightbox(enc, e){
-  if(e)e.stopPropagation();
-  _fotoActual = enc;
-  document.getElementById("lb-img").src = "/foto/"+enc;
-  document.getElementById("lightbox").classList.add("activo");
-}
-function cerrarLightbox(){
-  document.getElementById("lightbox").classList.remove("activo");
-  document.getElementById("lb-img").src="";
-}
-document.getElementById("lightbox").addEventListener("click", e=>{
-  if(e.target===e.currentTarget)cerrarLightbox();
-});
-document.addEventListener("keydown", e=>{
-  if(e.key==="Escape"){ cerrarLightbox(); cerrarDonacion(); }
-});
-
-function descargarActual(){ descargarFoto(_fotoActual); }
-function descargarFoto(enc, e){
-  if(e)e.stopPropagation();
-  const a=document.createElement("a");
-  a.href="/foto/"+enc+"?dl=1";
-  a.download="";
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>abrirDonacion("descarga"),1200);
-}
-
-// config desde servidor (sobreescribe defaults)
+// config
 fetch("/api/config").then(r=>r.json()).then(c=>{
   if(c.donacion){
-    if(c.donacion.cuenta_rut) CUENTA_RUT = c.donacion.cuenta_rut;
-    if(c.donacion.banco)      BANCO      = c.donacion.banco;
+    if(c.donacion.cuenta_rut) CUENTA_RUT=c.donacion.cuenta_rut;
+    if(c.donacion.banco)      BANCO=c.donacion.banco;
   }
 });
 
-cargarFotos();
+// inicio
+cargarSecciones();
 </script>
 </body>
 </html>

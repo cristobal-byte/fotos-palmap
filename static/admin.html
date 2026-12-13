@@ -7,53 +7,26 @@
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --negro:#0a0a0a;
-  --gris1:#111;
-  --gris2:#1a1a1a;
-  --gris3:#242424;
-  --blanco:#f0f0f0;
-  --acento:#e8c97a;
-  --acento2:#c9a84c;
-  --rojo:#c0392b;
-  --verde:#27ae60;
-  --radio:4px;
-  --sombra:0 8px 32px rgba(0,0,0,.7);
+  --negro:#0a0a0a;--gris1:#111;--gris2:#1a1a1a;--gris3:#242424;--gris4:#2e2e2e;
+  --blanco:#f0f0f0;--acento:#e8c97a;--acento2:#c9a84c;
+  --rojo:#c0392b;--verde:#27ae60;--azul:#2471a3;
+  --radio:6px;--sombra:0 8px 32px rgba(0,0,0,.7);
 }
-body{
-  background:var(--negro);color:#ccc;
-  font-family:'Segoe UI',system-ui,sans-serif;
-  min-height:100vh;
-}
+body{background:var(--negro);color:#ccc;font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
 
-/* ─── PANTALLA LOGIN ─── */
-.login-wrap{
-  min-height:100vh;display:flex;
-  align-items:center;justify-content:center;padding:20px;
-}
-.login-box{
-  background:var(--gris1);border-radius:12px;
-  width:100%;max-width:360px;padding:40px 32px;
-  text-align:center;box-shadow:var(--sombra);
-  border:1px solid rgba(232,201,122,.18);
-  animation:aparecer .4s ease;
-}
-@keyframes aparecer{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-.login-logo{font-size:1.3rem;letter-spacing:4px;color:var(--blanco);margin-bottom:28px}
+/* LOGIN */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{background:var(--gris1);border-radius:12px;width:100%;max-width:340px;padding:38px 28px;text-align:center;box-shadow:var(--sombra);border:1px solid rgba(232,201,122,.18);animation:ap .4s ease}
+@keyframes ap{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.login-logo{font-size:1.2rem;letter-spacing:4px;color:var(--blanco);margin-bottom:24px}
 .login-logo b{color:var(--acento)}
-.login-box h2{font-size:1rem;font-weight:400;letter-spacing:1px;color:#888;margin-bottom:24px}
-.login-box input{
-  width:100%;background:var(--negro);border:1px solid var(--gris3);
-  border-radius:var(--radio);padding:13px 16px;
-  color:var(--blanco);font-size:1rem;margin-bottom:14px;outline:none;
-  transition:border-color .2s;
-}
+.login-box h2{font-size:.88rem;font-weight:400;letter-spacing:1px;color:#666;margin-bottom:20px}
+.login-box input{width:100%;background:var(--negro);border:1px solid var(--gris3);border-radius:var(--radio);padding:12px 14px;color:var(--blanco);font-size:.95rem;margin-bottom:12px;outline:none;transition:border-color .2s}
 .login-box input:focus{border-color:var(--acento)}
-.btn{
-  display:inline-flex;align-items:center;gap:6px;
-  border:none;cursor:pointer;padding:11px 22px;border-radius:var(--radio);
-  font-size:.82rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
-  transition:.2s;color:var(--negro);background:var(--acento);
-}
+.err{color:#e74c3c;font-size:.8rem;margin-top:6px;min-height:1.2em}
+
+/* BOTONES */
+.btn{display:inline-flex;align-items:center;gap:5px;border:none;cursor:pointer;padding:9px 18px;border-radius:var(--radio);font-size:.78rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:.2s;color:var(--negro);background:var(--acento)}
 .btn:hover{background:var(--acento2);transform:translateY(-1px)}
 .btn.full{width:100%;justify-content:center}
 .btn.ghost{background:transparent;color:#888;border:1px solid var(--gris3)}
@@ -62,123 +35,105 @@ body{
 .btn.rojo:hover{background:#a93226}
 .btn.verde{background:var(--verde);color:#fff}
 .btn.verde:hover{background:#219a52}
-.error-msg{color:#e74c3c;font-size:.82rem;margin-top:8px;min-height:1.2em}
+.btn.azul{background:var(--azul);color:#fff}
+.btn.azul:hover{background:#1a5276}
+.btn.sm{padding:6px 12px;font-size:.7rem}
 
-/* ─── PANEL ─── */
-.panel{display:none;flex-direction:column;min-height:100vh}
-.panel.activo{display:flex}
-
-.panel-header{
-  position:sticky;top:0;z-index:50;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 28px;height:60px;
-  background:rgba(10,10,10,.92);backdrop-filter:blur(12px);
-  border-bottom:1px solid rgba(232,201,122,.12);
-}
-.panel-logo{font-size:1.1rem;letter-spacing:3px;color:var(--blanco)}
+/* PANEL */
+.panel{display:none;min-height:100vh}
+.panel.activo{display:block}
+.panel-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:58px;background:rgba(10,10,10,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(232,201,122,.12)}
+.panel-logo{font-size:1.05rem;letter-spacing:3px;color:var(--blanco)}
 .panel-logo b{color:var(--acento)}
-.admin-badge{
-  background:var(--acento);color:var(--negro);
-  font-size:.65rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;
-  padding:3px 8px;border-radius:3px;margin-left:10px;
-}
-.panel-nav{display:flex;gap:10px;align-items:center}
-.panel-nav a{font-size:.78rem;opacity:.5;letter-spacing:1px;transition:opacity .2s}
+.admin-badge{background:var(--acento);color:var(--negro);font-size:.62rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:3px;margin-left:8px}
+.panel-nav{display:flex;gap:8px;align-items:center}
+.panel-nav a{font-size:.75rem;opacity:.45;letter-spacing:1px;transition:opacity .2s;color:inherit;text-decoration:none}
 .panel-nav a:hover{opacity:1;color:var(--acento)}
 
-.panel-body{flex:1;padding:32px 28px 60px;max-width:1200px;margin:0 auto;width:100%}
+/* TABS */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--gris3);padding:0 24px;background:var(--gris1)}
+.tab{padding:14px 20px;cursor:pointer;font-size:.78rem;letter-spacing:1px;text-transform:uppercase;color:#666;border-bottom:2px solid transparent;transition:.2s}
+.tab:hover{color:#aaa}
+.tab.activo{color:var(--acento);border-bottom-color:var(--acento)}
 
-/* ─── ZONA SUBIDA ─── */
-.upload-zona{
-  border:2px dashed rgba(232,201,122,.25);border-radius:10px;
-  padding:28px;margin-bottom:36px;
-  transition:border-color .2s,background .2s;
-}
-.upload-zona.drag{
-  border-color:var(--acento);background:rgba(232,201,122,.04);
-}
-.upload-zona h2{
-  font-size:.72rem;letter-spacing:4px;text-transform:uppercase;
-  color:var(--acento);margin-bottom:18px;
-}
-.upload-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.file-label{
-  display:inline-flex;align-items:center;gap:8px;
-  background:var(--gris2);border:1px solid var(--gris3);
-  border-radius:var(--radio);padding:10px 18px;cursor:pointer;
-  font-size:.82rem;color:#aaa;transition:.2s;
-}
+/* CONTENIDO */
+.tab-content{display:none;padding:28px 24px 60px;max-width:1200px;margin:0 auto}
+.tab-content.activo{display:block}
+
+/* CARDS */
+.card{background:var(--gris2);border-radius:10px;padding:20px;margin-bottom:14px;border:1px solid rgba(255,255,255,.06)}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.card-title{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--acento)}
+
+/* FORM */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.form-row.full{grid-template-columns:1fr}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group label{font-size:.72rem;letter-spacing:.5px;opacity:.5;text-transform:uppercase}
+.form-group input,.form-group select,.form-group textarea{background:var(--negro);border:1px solid var(--gris3);border-radius:var(--radio);padding:10px 12px;color:var(--blanco);font-size:.88rem;outline:none;transition:border-color .2s;font-family:inherit}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--acento)}
+.form-group textarea{resize:vertical;min-height:70px}
+.form-group select option{background:var(--gris2)}
+.form-acciones{display:flex;gap:8px;flex-wrap:wrap}
+.estado{font-size:.8rem;color:#78b87a;min-height:1.2em;margin-top:8px}
+
+/* LISTA SECCIONES */
+.sec-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--gris2);border-radius:var(--radio);border:1px solid rgba(255,255,255,.06);margin-bottom:8px}
+.sec-item .ic-grande{font-size:1.6rem}
+.sec-item .info{flex:1}
+.sec-item .info strong{display:block;color:var(--blanco);font-size:.92rem}
+.sec-item .info small{opacity:.35;font-size:.72rem}
+.sec-item .acciones{display:flex;gap:6px}
+
+/* LISTA EVENTOS */
+.ev-item{display:flex;align-items:flex-start;gap:12px;padding:14px;background:var(--gris2);border-radius:var(--radio);border:1px solid rgba(255,255,255,.06);margin-bottom:8px}
+.ev-item .info{flex:1}
+.ev-item .info strong{display:block;color:var(--blanco);font-size:.9rem}
+.ev-item .info .meta{font-size:.72rem;opacity:.35;margin-top:3px}
+.ev-item .acciones{display:flex;gap:6px;flex-shrink:0}
+
+/* GALERÍA ADMIN */
+.galeria-admin{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.foto-admin{background:var(--gris2);border-radius:var(--radio);overflow:hidden;border:1px solid rgba(255,255,255,.06);transition:.2s}
+.foto-admin:hover{border-color:rgba(232,201,122,.3);transform:translateY(-2px)}
+.foto-admin img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in}
+.foto-admin .foto-info{padding:8px 10px}
+.foto-admin .foto-info .ev-tag{font-size:.68rem;color:var(--acento);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foto-admin .foto-info .num-tag{font-size:.68rem;opacity:.35}
+.foto-admin .foto-acciones{display:flex;gap:5px;padding:0 8px 8px}
+.foto-admin .foto-acciones .btn{flex:1;padding:6px 4px;font-size:.68rem}
+
+/* UPLOAD */
+.upload-zona{border:2px dashed rgba(232,201,122,.2);border-radius:10px;padding:24px;transition:.2s}
+.upload-zona.drag{border-color:var(--acento);background:rgba(232,201,122,.03)}
+.file-label{display:inline-flex;align-items:center;gap:7px;background:var(--gris3);border:1px solid rgba(255,255,255,.1);border-radius:var(--radio);padding:9px 16px;cursor:pointer;font-size:.78rem;color:#aaa;transition:.2s}
 .file-label:hover{border-color:var(--acento);color:var(--acento)}
 #input-fotos{display:none}
-.upload-estado{
-  margin-top:14px;font-size:.85rem;color:#78b87a;min-height:1.4em;
-}
-.upload-progreso{
-  height:3px;background:var(--gris3);border-radius:2px;
-  margin-top:10px;overflow:hidden;display:none;
-}
-.upload-progreso-bar{
-  height:100%;background:var(--acento);width:0%;
-  transition:width .3s;
-}
+.prog{height:3px;background:var(--gris3);border-radius:2px;margin-top:10px;overflow:hidden;display:none}
+.prog-bar{height:100%;background:var(--acento);width:0%;transition:width .3s}
 
-/* ─── GALERIA ADMIN ─── */
-.admin-galeria-header{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-bottom:20px;
-}
-.admin-galeria-header h2{
-  font-size:.72rem;letter-spacing:4px;text-transform:uppercase;color:var(--acento);
-}
-.galeria-admin{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
-  gap:14px;
-}
-.foto-admin{
-  background:var(--gris2);border-radius:var(--radio);overflow:hidden;
-  display:flex;flex-direction:column;
-  box-shadow:0 4px 12px rgba(0,0,0,.4);
-  transition:transform .2s;
-}
-.foto-admin:hover{transform:translateY(-2px)}
-.foto-admin img{
-  width:100%;aspect-ratio:4/3;object-fit:cover;
-  display:block;cursor:zoom-in;
-}
-.foto-admin .info{
-  padding:8px 10px 4px;
-  font-size:.7rem;color:#666;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.foto-admin .acciones{
-  display:flex;gap:6px;padding:6px 10px 10px;
-}
-.foto-admin .acciones .btn{
-  flex:1;padding:7px 6px;font-size:.72rem;
-}
-.vacio-admin{
-  text-align:center;padding:60px;font-size:.85rem;opacity:.35;
-  letter-spacing:1px;display:none;
-}
+/* MODAL ETIQUETA */
+.modal-bg{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.8);align-items:center;justify-content:center;padding:16px}
+.modal-bg.activo{display:flex}
+.modal-caja{background:var(--gris1);border-radius:12px;width:100%;max-width:380px;padding:28px;box-shadow:var(--sombra);border:1px solid rgba(232,201,122,.18);animation:ap .3s ease}
+.modal-caja h3{font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--acento);margin-bottom:16px}
+.modal-caja img{width:100%;border-radius:var(--radio);margin-bottom:14px;max-height:200px;object-fit:cover}
 
-/* visor */
-.visor{
-  display:none;position:fixed;inset:0;z-index:200;
-  background:rgba(0,0,0,.95);align-items:center;justify-content:center;
-}
+/* VISOR */
+.visor{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.96);align-items:center;justify-content:center}
 .visor.activo{display:flex}
 .visor img{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:var(--radio)}
-.visor-cerrar{
-  position:absolute;top:20px;right:24px;background:transparent;
-  border:none;color:rgba(255,255,255,.4);font-size:2rem;cursor:pointer;transition:.2s;
-}
+.visor-cerrar{position:absolute;top:18px;right:22px;background:transparent;border:none;color:rgba(255,255,255,.4);font-size:2rem;cursor:pointer;transition:.2s}
 .visor-cerrar:hover{color:#fff}
 
-/* responsive */
+.vacio{text-align:center;padding:50px;font-size:.82rem;opacity:.3;letter-spacing:1px}
+
 @media(max-width:600px){
-  .panel-header{padding:0 14px}
-  .panel-body{padding:20px 14px 40px}
+  .panel-header{padding:0 12px}
+  .tabs{padding:0 12px;overflow-x:auto}
+  .tab{padding:12px 14px;white-space:nowrap}
+  .tab-content{padding:16px 12px 40px}
+  .form-row{grid-template-columns:1fr}
   .galeria-admin{grid-template-columns:repeat(2,1fr)}
 }
 </style>
@@ -192,55 +147,152 @@ body{
     <h2>Panel de administrador</h2>
     <input type="password" id="clave" placeholder="Contraseña" required autofocus>
     <button class="btn full" type="submit">Entrar al panel</button>
-    <div class="error-msg" id="login-error"></div>
+    <div class="err" id="login-err"></div>
   </form>
 </div>
 
 <!-- PANEL -->
 <div class="panel" id="panel">
-
   <div class="panel-header">
     <div>
       <span class="panel-logo">fotos<b>.</b>palmap</span>
       <span class="admin-badge">admin</span>
     </div>
     <div class="panel-nav">
-      <a href="/" target="_blank">Ver galería pública ↗</a>
+      <a href="/" target="_blank">Ver galería ↗</a>
       <button class="btn ghost" id="btn-salir">Salir</button>
     </div>
   </div>
 
-  <div class="panel-body">
+  <div class="tabs">
+    <div class="tab activo" onclick="cambiarTab('fotos')">📷 Fotos</div>
+    <div class="tab" onclick="cambiarTab('secciones')">📂 Secciones</div>
+    <div class="tab" onclick="cambiarTab('eventos')">🗓 Eventos</div>
+  </div>
 
-    <!-- Subida -->
-    <div class="upload-zona" id="dropzone">
-      <h2>— Subir fotos</h2>
-      <div class="upload-row">
-        <label class="file-label" for="input-fotos">
-          📁 Elegir archivos
-        </label>
-        <input type="file" id="input-fotos" accept="image/*" multiple>
-        <button class="btn verde" id="btn-subir">⬆ Subir seleccionadas</button>
-        <span id="file-count" style="font-size:.8rem;opacity:.4"></span>
+  <!-- TAB FOTOS -->
+  <div class="tab-content activo" id="tab-fotos">
+
+    <!-- Subir -->
+    <div class="card">
+      <div class="card-header"><span class="card-title">— Subir fotos</span></div>
+      <div class="upload-zona" id="dropzone">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <label class="file-label" for="input-fotos">📁 Elegir archivos</label>
+          <input type="file" id="input-fotos" accept="image/*" multiple>
+          <div class="form-group" style="flex:1;min-width:200px">
+            <label>Asignar a evento (opcional)</label>
+            <select id="select-evento-subida"><option value="">— Sin evento —</option></select>
+          </div>
+          <button class="btn verde" id="btn-subir">⬆ Subir</button>
+        </div>
+        <div class="prog" id="prog"><div class="prog-bar" id="prog-bar"></div></div>
+        <div class="estado" id="est-subida"></div>
       </div>
-      <div class="upload-progreso" id="progreso">
-        <div class="upload-progreso-bar" id="progreso-bar"></div>
-      </div>
-      <div class="upload-estado" id="upload-estado"></div>
     </div>
 
-    <!-- Galeria admin -->
-    <div class="admin-galeria-header">
-      <h2>— Fotos publicadas</h2>
-      <span id="count-admin" style="font-size:.78rem;opacity:.4"></span>
+    <!-- Galeria -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">— Fotos publicadas</span>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <select id="filtro-evento-fotos" style="background:var(--negro);border:1px solid var(--gris3);border-radius:var(--radio);padding:7px 10px;color:#ccc;font-size:.78rem;outline:none">
+            <option value="">Todos los eventos</option>
+          </select>
+          <span id="count-fotos" style="font-size:.75rem;opacity:.35"></span>
+        </div>
+      </div>
+      <div class="galeria-admin" id="galeria-admin"></div>
+      <div class="vacio" id="vacio-fotos" style="display:none">No hay fotos aún.</div>
     </div>
-    <div class="galeria-admin" id="galeria-admin"></div>
-    <p class="vacio-admin" id="vacio-admin">Aún no hay fotos. Sube la primera arriba.</p>
+  </div>
 
+  <!-- TAB SECCIONES -->
+  <div class="tab-content" id="tab-secciones">
+    <div class="card">
+      <div class="card-header"><span class="card-title">— Nueva sección</span></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" id="sec-nombre" placeholder="Ej: Fútbol, DH, Básquet…">
+        </div>
+        <div class="form-group">
+          <label>Ícono (emoji)</label>
+          <input type="text" id="sec-icono" placeholder="⚽ 🏃 🏀 📸" maxlength="4">
+        </div>
+      </div>
+      <button class="btn verde" onclick="crearSeccion()">+ Crear sección</button>
+      <div class="estado" id="est-seccion"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="card-title">— Secciones existentes</span></div>
+      <div id="lista-secciones"><div class="vacio">Cargando…</div></div>
+    </div>
+  </div>
+
+  <!-- TAB EVENTOS -->
+  <div class="tab-content" id="tab-eventos">
+    <div class="card">
+      <div class="card-header"><span class="card-title">— Nuevo evento</span></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre del evento</label>
+          <input type="text" id="ev-nombre" placeholder="Ej: Manchester vs Real Bellavista">
+        </div>
+        <div class="form-group">
+          <label>Sección</label>
+          <select id="ev-seccion"><option value="">— Elegir sección —</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Fecha</label>
+          <input type="date" id="ev-fecha">
+        </div>
+        <div class="form-group">
+          <label>Descripción (opcional)</label>
+          <input type="text" id="ev-desc" placeholder="Lugar, categoría, etc.">
+        </div>
+      </div>
+      <button class="btn verde" onclick="crearEvento()">+ Crear evento</button>
+      <div class="estado" id="est-evento"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">— Eventos existentes</span>
+        <select id="filtro-sec-eventos" style="background:var(--negro);border:1px solid var(--gris3);border-radius:var(--radio);padding:7px 10px;color:#ccc;font-size:.78rem;outline:none" onchange="cargarEventosAdmin()">
+          <option value="">Todas las secciones</option>
+        </select>
+      </div>
+      <div id="lista-eventos"><div class="vacio">Cargando…</div></div>
+    </div>
   </div>
 </div>
 
-<!-- Visor -->
+<!-- MODAL ETIQUETAR -->
+<div class="modal-bg" id="modal-etiqueta">
+  <div class="modal-caja">
+    <h3>Etiquetar foto</h3>
+    <img id="modal-img" alt="">
+    <div class="form-group" style="margin-bottom:10px">
+      <label>Evento</label>
+      <select id="modal-ev-select"><option value="">— Sin evento —</option></select>
+    </div>
+    <div class="form-group" style="margin-bottom:16px">
+      <label>Número de camiseta (opcional)</label>
+      <input type="number" id="modal-numero" min="1" max="99" placeholder="Ej: 10">
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn verde full" onclick="guardarEtiqueta()">Guardar</button>
+      <button class="btn ghost" onclick="cerrarModal()">Cancelar</button>
+    </div>
+    <div class="estado" id="est-etiqueta"></div>
+  </div>
+</div>
+
+<!-- VISOR -->
 <div class="visor" id="visor">
   <button class="visor-cerrar" onclick="cerrarVisor()">×</button>
   <img id="visor-img" alt="">
@@ -248,149 +300,272 @@ body{
 
 <script>
 "use strict";
+let _fotoModal = "";
 
-// ─── login ───
+// ── LOGIN ────────────────────────────────────────────────────────────────────
 document.getElementById("form-login").onsubmit = async e => {
   e.preventDefault();
-  const r = await fetch("/api/login", {
-    method:"POST",
-    headers:{"Content-Type":"application/x-www-form-urlencoded"},
-    body:"password="+encodeURIComponent(document.getElementById("clave").value)
-  });
-  if(r.ok){
-    mostrarPanel();
-  } else {
-    document.getElementById("login-error").textContent="Contraseña incorrecta.";
-    document.getElementById("clave").value="";
-    document.getElementById("clave").focus();
-  }
+  const r = await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"password="+encodeURIComponent(document.getElementById("clave").value)});
+  if(r.ok){ mostrarPanel(); }
+  else { document.getElementById("login-err").textContent="Contraseña incorrecta."; document.getElementById("clave").value=""; document.getElementById("clave").focus(); }
 };
-
-function mostrarPanel(){
-  document.getElementById("login-wrap").style.display="none";
-  document.getElementById("panel").classList.add("activo");
-  cargarFotos();
-}
-
 document.getElementById("btn-salir").onclick = async () => {
   await fetch("/api/logout",{method:"POST"});
   document.getElementById("panel").classList.remove("activo");
   document.getElementById("login-wrap").style.display="flex";
-  document.getElementById("clave").value="";
-  document.getElementById("clave").focus();
+  document.getElementById("clave").value=""; document.getElementById("clave").focus();
 };
+fetch("/api/es-admin").then(r=>r.json()).then(d=>{ if(d.admin) mostrarPanel(); });
 
-// comprobar sesion activa al cargar
-fetch("/api/es-admin").then(r=>r.json()).then(d=>{
-  if(d.admin) mostrarPanel();
-});
-
-// ─── drag & drop ───
-const dz = document.getElementById("dropzone");
-dz.addEventListener("dragover", e=>{e.preventDefault();dz.classList.add("drag")});
-dz.addEventListener("dragleave",   ()=>dz.classList.remove("drag"));
-dz.addEventListener("drop", e=>{
-  e.preventDefault();dz.classList.remove("drag");
-  document.getElementById("input-fotos").files = e.dataTransfer.files;
-  actualizarConteo();
-});
-document.getElementById("input-fotos").oninput = actualizarConteo;
-function actualizarConteo(){
-  const n = document.getElementById("input-fotos").files.length;
-  document.getElementById("file-count").textContent = n ? n+" archivo(s) seleccionado(s)" : "";
+function mostrarPanel(){
+  document.getElementById("login-wrap").style.display="none";
+  document.getElementById("panel").classList.add("activo");
+  cargarTodo();
 }
 
-// ─── subida ───
-document.getElementById("btn-subir").onclick = async () => {
-  const files = document.getElementById("input-fotos").files;
-  if(!files.length){ alert("Selecciona al menos una foto."); return; }
-
-  const est   = document.getElementById("upload-estado");
-  const prog  = document.getElementById("progreso");
-  const bar   = document.getElementById("progreso-bar");
-  est.textContent="Subiendo "+files.length+" foto(s)...";
-  prog.style.display="block"; bar.style.width="20%";
-
-  const fd = new FormData();
-  for(let i=0;i<files.length;i++) fd.append("foto"+i, files[i]);
-
-  try{
-    bar.style.width="60%";
-    const r = await fetch("/api/subir",{method:"POST",body:fd});
-    bar.style.width="100%";
-    const d = await r.json();
-    if(d.ok){
-      est.textContent="✅ "+d.subidas.length+" foto(s) publicada(s).";
-      document.getElementById("input-fotos").value="";
-      document.getElementById("file-count").textContent="";
-      cargarFotos();
-    } else {
-      est.textContent="❌ "+(d.error||"Error al subir.");
-    }
-  }catch(err){
-    est.textContent="❌ Error de conexión.";
-  }
-  setTimeout(()=>{ prog.style.display="none"; bar.style.width="0%"; }, 1500);
-};
-
-// ─── galeria ───
-async function cargarFotos(){
-  const r = await fetch("/api/fotos");
-  const d = await r.json();
-  const gal = document.getElementById("galeria-admin");
-  gal.innerHTML="";
-  document.getElementById("count-admin").textContent = d.fotos.length+" fotos";
-  document.getElementById("vacio-admin").style.display = d.fotos.length?"none":"block";
-
-  for(const f of d.fotos){
-    const enc  = encodeURIComponent(f);
-    const card = document.createElement("div");
-    card.className="foto-admin";
-    card.id="card-"+enc;
-    card.innerHTML=`
-      <img src="/foto/${enc}" loading="lazy" onclick="abrirVisor('${enc}')">
-      <div class="info" title="${f}">${f}</div>
-      <div class="acciones">
-        <button class="btn ghost" onclick="abrirVisor('${enc}')">🔍</button>
-        <button class="btn ghost" onclick="descargar('${enc}')">⬇</button>
-        <button class="btn rojo"  onclick="borrar('${enc}',this)">🗑</button>
-      </div>`;
-    gal.appendChild(card);
-  }
-}
-
-function abrirVisor(enc){
-  document.getElementById("visor-img").src="/foto/"+enc;
-  document.getElementById("visor").classList.add("activo");
-}
-function cerrarVisor(){
-  document.getElementById("visor").classList.remove("activo");
-  document.getElementById("visor-img").src="";
-}
-document.getElementById("visor").addEventListener("click",e=>{
-  if(e.target===e.currentTarget)cerrarVisor();
-});
-document.addEventListener("keydown",e=>{ if(e.key==="Escape")cerrarVisor(); });
-
-function descargar(enc){
-  const a=document.createElement("a");
-  a.href="/foto/"+enc+"?dl=1"; a.download="";
-  document.body.appendChild(a); a.click(); a.remove();
-}
-
-async function borrar(enc, btn){
-  if(!confirm("¿Eliminar esta foto? No se puede deshacer.")) return;
-  const card = document.getElementById("card-"+enc);
-  if(card) card.style.opacity=".3";
-  const r = await fetch("/api/eliminar",{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({foto:decodeURIComponent(enc)})
+// ── TABS ─────────────────────────────────────────────────────────────────────
+function cambiarTab(nombre){
+  document.querySelectorAll(".tab").forEach((t,i)=>{
+    t.classList.toggle("activo", ["fotos","secciones","eventos"][i]===nombre);
   });
-  const d = await r.json();
-  if(d.ok){ cargarFotos(); }
-  else { alert("No se pudo eliminar."); if(card)card.style.opacity="1"; }
+  document.querySelectorAll(".tab-content").forEach(c=>c.classList.remove("activo"));
+  document.getElementById("tab-"+nombre).classList.add("activo");
 }
+
+// ── DATOS ────────────────────────────────────────────────────────────────────
+let _secciones=[], _eventos=[];
+
+async function cargarTodo(){
+  await cargarSecciones();
+  await cargarEventos();
+  cargarFotosAdmin();
+}
+
+async function cargarSecciones(){
+  const d = await fetch("/api/secciones").then(r=>r.json());
+  _secciones = d.secciones;
+  renderSecciones();
+  rellenarSelectsSecciones();
+}
+
+async function cargarEventos(){
+  const d = await fetch("/api/eventos").then(r=>r.json());
+  _eventos = d.eventos;
+  renderEventos();
+  rellenarSelectsEventos();
+}
+
+function rellenarSelectsSecciones(){
+  const ids=["ev-seccion","filtro-sec-eventos"];
+  ids.forEach(id=>{
+    const sel=document.getElementById(id);
+    const val=sel.value;
+    while(sel.options.length>1) sel.remove(1);
+    _secciones.forEach(s=>{
+      const o=document.createElement("option");
+      o.value=s.id; o.textContent=s.icono+" "+s.nombre;
+      sel.appendChild(o);
+    });
+    sel.value=val;
+  });
+}
+
+function rellenarSelectsEventos(){
+  const ids=["select-evento-subida","modal-ev-select","filtro-evento-fotos"];
+  ids.forEach(id=>{
+    const sel=document.getElementById(id);
+    const val=sel.value;
+    while(sel.options.length>1) sel.remove(1);
+    _eventos.forEach(e=>{
+      const sec=_secciones.find(s=>s.id===e.seccion_id);
+      const o=document.createElement("option");
+      o.value=e.id; o.textContent=(sec?sec.icono+" ":"")+"["+formatFecha(e.fecha)+"] "+e.nombre;
+      sel.appendChild(o);
+    });
+    sel.value=val;
+  });
+  document.getElementById("filtro-evento-fotos").onchange = cargarFotosAdmin;
+}
+
+function formatFecha(f){
+  if(!f) return "sin fecha";
+  try{ return new Date(f+"T12:00:00").toLocaleDateString("es-CL",{day:"numeric",month:"short",year:"numeric"}); }
+  catch{ return f; }
+}
+
+// ── SECCIONES ────────────────────────────────────────────────────────────────
+function renderSecciones(){
+  const c=document.getElementById("lista-secciones");
+  c.innerHTML="";
+  if(!_secciones.length){c.innerHTML='<div class="vacio">No hay secciones aún.</div>';return;}
+  _secciones.forEach(s=>{
+    const d=document.createElement("div"); d.className="sec-item";
+    d.innerHTML=`<div class="ic-grande">${s.icono||"📁"}</div><div class="info"><strong>${s.nombre}</strong><small>ID: ${s.id}</small></div><div class="acciones"><button class="btn rojo sm" onclick="borrarSeccion('${s.id}','${s.nombre}')">🗑</button></div>`;
+    c.appendChild(d);
+  });
+}
+
+async function crearSeccion(){
+  const nombre=document.getElementById("sec-nombre").value.trim();
+  const icono =document.getElementById("sec-icono").value.trim()||"📁";
+  if(!nombre){document.getElementById("est-seccion").textContent="⚠ Escribe un nombre.";return;}
+  const r=await fetch("/api/seccion/crear",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nombre,icono})});
+  const d=await r.json();
+  if(d.ok){
+    document.getElementById("sec-nombre").value=""; document.getElementById("sec-icono").value="";
+    document.getElementById("est-seccion").textContent="✅ Sección creada.";
+    await cargarSecciones();
+  } else { document.getElementById("est-seccion").textContent="❌ "+d.error; }
+}
+
+async function borrarSeccion(id,nombre){
+  if(!confirm(`¿Eliminar la sección "${nombre}"? También se eliminarán todos sus eventos.`)) return;
+  await fetch("/api/seccion/borrar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id})});
+  await cargarSecciones(); await cargarEventos(); cargarFotosAdmin();
+}
+
+// ── EVENTOS ──────────────────────────────────────────────────────────────────
+function renderEventos(){
+  const secFiltro=document.getElementById("filtro-sec-eventos")?.value||"";
+  const c=document.getElementById("lista-eventos");
+  c.innerHTML="";
+  let evs=_eventos;
+  if(secFiltro) evs=evs.filter(e=>e.seccion_id===secFiltro);
+  if(!evs.length){c.innerHTML='<div class="vacio">No hay eventos aún.</div>';return;}
+  evs.forEach(e=>{
+    const sec=_secciones.find(s=>s.id===e.seccion_id);
+    const d=document.createElement("div"); d.className="ev-item";
+    d.innerHTML=`<div class="info"><strong>${e.nombre}</strong><div class="meta">${sec?(sec.icono+" "+sec.nombre+" · "):""}${formatFecha(e.fecha)}${e.descripcion?" · "+e.descripcion:""}</div></div><div class="acciones"><button class="btn rojo sm" onclick="borrarEvento('${e.id}','${e.nombre}')">🗑</button></div>`;
+    c.appendChild(d);
+  });
+}
+
+function cargarEventosAdmin(){ renderEventos(); }
+
+async function crearEvento(){
+  const nombre=document.getElementById("ev-nombre").value.trim();
+  const sec_id=document.getElementById("ev-seccion").value;
+  const fecha =document.getElementById("ev-fecha").value;
+  const desc  =document.getElementById("ev-desc").value.trim();
+  if(!nombre){document.getElementById("est-evento").textContent="⚠ Escribe el nombre del evento.";return;}
+  if(!sec_id){document.getElementById("est-evento").textContent="⚠ Elige una sección.";return;}
+  const r=await fetch("/api/evento/crear",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nombre,seccion_id:sec_id,fecha,descripcion:desc})});
+  const d=await r.json();
+  if(d.ok){
+    document.getElementById("ev-nombre").value=""; document.getElementById("ev-fecha").value=""; document.getElementById("ev-desc").value="";
+    document.getElementById("est-evento").textContent="✅ Evento creado.";
+    await cargarEventos();
+  } else { document.getElementById("est-evento").textContent="❌ "+d.error; }
+}
+
+async function borrarEvento(id,nombre){
+  if(!confirm(`¿Eliminar el evento "${nombre}"? Las fotos quedarán sin evento asignado.`)) return;
+  await fetch("/api/evento/borrar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id})});
+  await cargarEventos(); cargarFotosAdmin();
+}
+
+// ── FOTOS ────────────────────────────────────────────────────────────────────
+async function cargarFotosAdmin(){
+  const evFiltro=document.getElementById("filtro-evento-fotos").value;
+  const url = evFiltro ? "/api/fotos-evento?evento="+evFiltro : "/api/fotos";
+  const r=await fetch(url); const d=await r.json();
+  const fotos = evFiltro ? d.fotos : d.fotos;
+  const g=document.getElementById("galeria-admin");
+  g.innerHTML="";
+  document.getElementById("count-fotos").textContent=fotos.length+" fotos";
+  document.getElementById("vacio-fotos").style.display=fotos.length?"none":"block";
+  fotos.forEach(f=>{
+    const nombre = typeof f==="string"?f:f.nombre;
+    const enc=encodeURIComponent(nombre);
+    const ev=_eventos.find(e=>e.id===(f.evento_id||""));
+    const sec=ev?_secciones.find(s=>s.id===ev.seccion_id):null;
+    const c=document.createElement("div"); c.className="foto-admin"; c.id="fa-"+enc;
+    c.innerHTML=`
+      <img src="/foto/${enc}" loading="lazy" onclick="abrirVisor('${enc}')">
+      <div class="foto-info">
+        <div class="ev-tag">${ev?(sec?sec.icono+" ":"")+ev.nombre:"— sin evento —"}</div>
+        ${f.numero?`<div class="num-tag">#${f.numero}</div>`:""}
+      </div>
+      <div class="foto-acciones">
+        <button class="btn ghost" onclick="abrirVisor('${enc}')">🔍</button>
+        <button class="btn azul"  onclick="abrirModal('${enc}')">🏷</button>
+        <button class="btn rojo"  onclick="borrarFoto('${enc}',this)">🗑</button>
+      </div>`;
+    g.appendChild(c);
+  });
+}
+
+// SUBIDA
+const dz=document.getElementById("dropzone");
+dz.addEventListener("dragover",e=>{e.preventDefault();dz.classList.add("drag")});
+dz.addEventListener("dragleave",()=>dz.classList.remove("drag"));
+dz.addEventListener("drop",e=>{e.preventDefault();dz.classList.remove("drag");document.getElementById("input-fotos").files=e.dataTransfer.files;});
+document.getElementById("btn-subir").onclick=async()=>{
+  const files=document.getElementById("input-fotos").files;
+  if(!files.length){alert("Selecciona al menos una foto.");return;}
+  const ev_id=document.getElementById("select-evento-subida").value;
+  const fd=new FormData();
+  for(let i=0;i<files.length;i++) fd.append("foto"+i,files[i]);
+  if(ev_id) fd.append("evento_id",(null,ev_id));
+  const est=document.getElementById("est-subida");
+  const prog=document.getElementById("prog"); const bar=document.getElementById("prog-bar");
+  est.textContent="Subiendo "+files.length+" foto(s)…";
+  prog.style.display="block"; bar.style.width="30%";
+  try{
+    bar.style.width="70%";
+    const r=await fetch("/api/subir",{method:"POST",body:fd});
+    bar.style.width="100%";
+    const d=await r.json();
+    if(d.ok){ est.textContent="✅ "+d.subidas.length+" foto(s) subida(s)."; document.getElementById("input-fotos").value=""; cargarFotosAdmin(); }
+    else{ est.textContent="❌ "+(d.error||"Error."); }
+  }catch{ est.textContent="❌ Error de conexión."; }
+  setTimeout(()=>{prog.style.display="none";bar.style.width="0%";},1500);
+};
+
+async function borrarFoto(enc,btn){
+  if(!confirm("¿Eliminar esta foto?")) return;
+  const c=document.getElementById("fa-"+enc); if(c) c.style.opacity=".3";
+  const r=await fetch("/api/eliminar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({foto:decodeURIComponent(enc)})});
+  const d=await r.json();
+  if(d.ok){ cargarFotosAdmin(); } else { alert("No se pudo eliminar."); if(c)c.style.opacity="1"; }
+}
+
+// MODAL ETIQUETA
+function abrirModal(enc){
+  _fotoModal=enc;
+  document.getElementById("modal-img").src="/foto/"+enc;
+  // rellenar select eventos
+  rellenarSelectsEventos();
+  // poner valor actual si existe
+  fetch("/api/fotos").then(r=>r.json()).then(d=>{
+    const f=d.fotos.find(x=>(typeof x==="object"?x.nombre:x)===decodeURIComponent(enc));
+    if(f&&typeof f==="object"){
+      document.getElementById("modal-ev-select").value=f.evento_id||"";
+      document.getElementById("modal-numero").value=f.numero||"";
+    }
+  });
+  document.getElementById("modal-etiqueta").classList.add("activo");
+}
+function cerrarModal(){
+  document.getElementById("modal-etiqueta").classList.remove("activo");
+  document.getElementById("est-etiqueta").textContent="";
+}
+async function guardarEtiqueta(){
+  const foto=decodeURIComponent(_fotoModal);
+  const ev_id=document.getElementById("modal-ev-select").value;
+  const num=document.getElementById("modal-numero").value;
+  const r=await fetch("/api/foto/etiquetar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({foto,evento_id:ev_id,numero_camiseta:num})});
+  const d=await r.json();
+  if(d.ok){ document.getElementById("est-etiqueta").textContent="✅ Guardado."; setTimeout(()=>{cerrarModal();cargarFotosAdmin();},600); }
+  else { document.getElementById("est-etiqueta").textContent="❌ "+d.error; }
+}
+document.getElementById("modal-etiqueta").addEventListener("click",e=>{if(e.target===e.currentTarget)cerrarModal()});
+
+// VISOR
+function abrirVisor(enc){ document.getElementById("visor-img").src="/foto/"+enc; document.getElementById("visor").classList.add("activo"); }
+function cerrarVisor(){ document.getElementById("visor").classList.remove("activo"); document.getElementById("visor-img").src=""; }
+document.getElementById("visor").addEventListener("click",e=>{if(e.target===e.currentTarget)cerrarVisor()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){ cerrarVisor(); cerrarModal(); }});
 </script>
 </body>
 </html>
